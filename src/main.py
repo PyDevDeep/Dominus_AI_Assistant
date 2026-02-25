@@ -8,6 +8,7 @@ from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 from aiogram.filters import CommandStart
 from aiogram.types import KeyboardButton, ReplyKeyboardMarkup
+from aiohttp import web
 
 from src.core.config import settings
 from src.core.logger import logger
@@ -273,7 +274,19 @@ async def handle_text(message: types.Message):
 async def handle_other_types(message: types.Message):
     await message.answer("Я розумію тільки текст і картинки. Сховай це неподобство!")
 
+async def handle_health_check(request):
+    return web.Response(text="OK")
+
+async def start_health_server():
+    app = web.Application()
+    app.router.add_get('/', handle_health_check)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, '0.0.0.0', 8000)
+    await site.start()
+
 async def main():
+    await start_health_server()
     logger.info("Starting Telegram Bot with Vision & Voice & DB...")
     
     # ДОДАТИ: Створюємо таблицю перед запуском бота
