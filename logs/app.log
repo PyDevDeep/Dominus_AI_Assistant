@@ -1,0 +1,850 @@
+2026-02-22 12:44:03 | ai_automation | INFO     | Starting AI Application...
+2026-02-22 12:44:03 | ai_automation | DEBUG    | Current environment: development
+2026-02-22 12:44:03 | ai_automation | DEBUG    | Timeout is set to: 30 seconds
+2026-02-22 12:44:03 | ai_automation | INFO     | Keys loaded successfully (hidden for security).
+2026-02-23 02:03:32 | ai_automation | INFO     | Starting AI Application...
+2026-02-23 02:03:32 | ai_automation | INFO     | Testing OpenAI connection...
+2026-02-23 02:03:32 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Чому мій код не працює, якщо я просто скопіював його з інтернету?'
+2026-02-23 02:03:36 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 02:05:51 | ai_automation | INFO     | Starting AI Application...
+2026-02-23 02:05:51 | ai_automation | INFO     | Testing OpenAI connection...
+2026-02-23 02:05:51 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Чому мій код не працює, якщо я просто скопіював його з інтернету?'
+2026-02-23 02:05:53 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 02:06:28 | ai_automation | INFO     | Starting AI Application...
+2026-02-23 02:06:28 | ai_automation | INFO     | Testing OpenAI connection...
+2026-02-23 02:06:28 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Чому мій код не працює, якщо я просто скопіював його з інтернету?'
+2026-02-23 02:12:04 | ai_automation | INFO     | Starting AI Application...
+2026-02-23 02:12:04 | ai_automation | INFO     | Testing OpenAI connection...
+2026-02-23 02:12:04 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Чому мій код не працює, якщо я просто скопіював його з інтернету?'
+2026-02-23 02:12:06 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 02:13:33 | ai_automation | INFO     | Starting AI Application...
+2026-02-23 02:13:33 | ai_automation | INFO     | Testing OpenAI connection...
+2026-02-23 02:13:33 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Чому мій код не працює, якщо я просто скопіював його з інтернету?'
+2026-02-23 02:13:35 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 02:13:48 | ai_automation | INFO     | Starting AI Application...
+2026-02-23 02:13:48 | ai_automation | INFO     | Testing OpenAI connection...
+2026-02-23 02:13:48 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Чому мій код не працює, якщо я просто скопіював його з інтернету?'
+2026-02-23 02:13:50 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 02:18:43 | ai_automation | INFO     | Starting AI Application...
+2026-02-23 02:18:43 | ai_automation | INFO     | Testing OpenAI connection...
+2026-02-23 02:18:43 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Чому мій код не працює, якщо я просто скопіював його з інтернету?'
+2026-02-23 02:18:45 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 02:19:02 | ai_automation | INFO     | Starting AI Application...
+2026-02-23 02:19:02 | ai_automation | INFO     | Testing OpenAI connection...
+2026-02-23 02:19:02 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Чому мій код не працює, якщо я просто скопіював його з інтернету?'
+2026-02-23 02:19:04 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 02:55:39 | ai_automation | INFO     | Starting AI Console Chat...
+2026-02-23 02:56:21 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Привіт мене звати Dominus я вчу Pyton'
+2026-02-23 02:56:23 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 02:56:46 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'як мене звати і що я вчу?'
+2026-02-23 02:56:48 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:13:06 | ai_automation | INFO     | Starting AI Console Chat with Memory...
+2026-02-23 03:13:25 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Привіт, мене звати Dominus, я вчу Python'
+2026-02-23 03:13:27 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:13:42 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Як мене звати і що я вчу?'
+2026-02-23 03:13:43 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:32:57 | ai_automation | INFO     | Starting Telegram Bot...
+2026-02-23 03:33:09 | ai_automation | INFO     | User 289982178 started the bot.
+2026-02-23 03:33:25 | ai_automation | INFO     | Received from 289982178: Привіт, я щойно тебе створив!
+2026-02-23 03:33:25 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Привіт, я щойно тебе створив!'
+2026-02-23 03:33:27 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:36:11 | ai_automation | INFO     | Received from 289982178: як справи?
+2026-02-23 03:36:11 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'як справи?'
+2026-02-23 03:36:12 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:36:25 | ai_automation | INFO     | Received from 289982178: хз
+2026-02-23 03:36:25 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'хз'
+2026-02-23 03:36:26 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:36:53 | ai_automation | INFO     | Received from 289982178: ти на все відповіси?
+2026-02-23 03:36:54 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'ти на все відповіси?'
+2026-02-23 03:36:55 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:40:49 | ai_automation | INFO     | Received from 289982178: мне звуть домінус
+2026-02-23 03:40:49 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'мне звуть домінус'
+2026-02-23 03:40:50 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:40:58 | ai_automation | INFO     | Received from 289982178: як мене звуть?
+2026-02-23 03:40:59 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'як мене звуть?'
+2026-02-23 03:41:00 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:48:27 | ai_automation | INFO     | Starting Telegram Bot...
+2026-02-23 03:49:06 | ai_automation | INFO     | User 289982178 started the bot.
+2026-02-23 03:49:17 | ai_automation | INFO     | Received from 289982178: мене звуть домінус
+2026-02-23 03:49:17 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'мене звуть домінус'
+2026-02-23 03:49:18 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:49:25 | ai_automation | INFO     | Received from 289982178: то
+2026-02-23 03:49:25 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'то'
+2026-02-23 03:49:26 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:49:43 | ai_automation | INFO     | Received from 289982178: як мене звуть?
+2026-02-23 03:49:44 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'як мене звуть?'
+2026-02-23 03:49:45 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:49:54 | ai_automation | INFO     | Received from 289982178: а тебе?
+2026-02-23 03:49:55 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'а тебе?'
+2026-02-23 03:49:55 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:49:59 | ai_automation | INFO     | Received from 289982178: чому?
+2026-02-23 03:49:59 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'чому?'
+2026-02-23 03:50:00 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:50:12 | ai_automation | INFO     | Received from 289982178: ти зайнятий?
+2026-02-23 03:50:12 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'ти зайнятий?'
+2026-02-23 03:50:13 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:50:17 | ai_automation | INFO     | Received from 289982178: чого?
+2026-02-23 03:50:17 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'чого?'
+2026-02-23 03:50:18 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:50:30 | ai_automation | INFO     | Received from 289982178: давай перевіримо
+2026-02-23 03:50:30 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'давай перевіримо'
+2026-02-23 03:50:30 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:50:46 | ai_automation | INFO     | Received from 289982178: ти що тупий?
+2026-02-23 03:50:47 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'ти що тупий?'
+2026-02-23 03:50:48 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:50:57 | ai_automation | INFO     | Received from 289982178: уже констатація
+2026-02-23 03:50:57 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'уже констатація'
+2026-02-23 03:50:58 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:51:22 | ai_automation | INFO     | Received from 289982178: а то, і це тому що ти тупий
+2026-02-23 03:51:22 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'а то, і це тому що ти тупий'
+2026-02-23 03:51:23 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:52:23 | ai_automation | INFO     | Starting Telegram Bot...
+2026-02-23 03:52:46 | ai_automation | INFO     | User 289982178 started the bot.
+2026-02-23 03:52:57 | ai_automation | INFO     | Received from 289982178: а ти не можеш?
+2026-02-23 03:52:57 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'а ти не можеш?'
+2026-02-23 03:52:59 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:53:04 | ai_automation | INFO     | Received from 289982178: того
+2026-02-23 03:53:04 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'того'
+2026-02-23 03:53:05 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:53:11 | ai_automation | INFO     | Received from 289982178: тим
+2026-02-23 03:53:11 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'тим'
+2026-02-23 03:53:12 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:53:19 | ai_automation | INFO     | Received from 289982178: влом
+2026-02-23 03:53:19 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'влом'
+2026-02-23 03:53:20 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:53:25 | ai_automation | INFO     | Received from 289982178: ок
+2026-02-23 03:53:25 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'ок'
+2026-02-23 03:53:26 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:53:51 | ai_automation | INFO     | Starting Telegram Bot...
+2026-02-23 03:54:09 | ai_automation | INFO     | User 289982178 started the bot.
+2026-02-23 03:54:18 | ai_automation | INFO     | Received from 289982178: го ти додік?
+2026-02-23 03:54:18 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'го ти додік?'
+2026-02-23 03:54:20 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:54:31 | ai_automation | INFO     | Received from 289982178: позайобувати тебе
+2026-02-23 03:54:31 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'позайобувати тебе'
+2026-02-23 03:54:31 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:54:36 | ai_automation | INFO     | Received from 289982178: нє
+2026-02-23 03:54:36 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'нє'
+2026-02-23 03:54:37 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:54:45 | ai_automation | INFO     | Received from 289982178: бо
+2026-02-23 03:54:45 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'бо'
+2026-02-23 03:54:46 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:54:51 | ai_automation | INFO     | Received from 289982178: 🤨
+2026-02-23 03:54:51 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: '🤨'
+2026-02-23 03:54:52 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:54:58 | ai_automation | INFO     | Received from 289982178: нє
+2026-02-23 03:54:58 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'нє'
+2026-02-23 03:54:59 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:56:53 | ai_automation | INFO     | Starting Telegram Bot...
+2026-02-23 03:57:07 | ai_automation | INFO     | Received from 289982178: /іефке
+2026-02-23 03:57:07 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: '/іефке'
+2026-02-23 03:57:09 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:57:23 | ai_automation | INFO     | Received from 289982178: на те що ти деган
+2026-02-23 03:57:23 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'на те що ти деган'
+2026-02-23 03:57:24 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:57:36 | ai_automation | INFO     | Received from 289982178: побачим
+2026-02-23 03:57:36 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'побачим'
+2026-02-23 03:57:37 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:57:51 | ai_automation | INFO     | Received from 289982178: а своїх ідей не маєш?
+2026-02-23 03:57:51 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'а своїх ідей не маєш?'
+2026-02-23 03:57:52 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:58:15 | ai_automation | INFO     | Received from 289982178: що отримуй? херню?
+2026-02-23 03:58:15 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'що отримуй? херню?'
+2026-02-23 03:58:17 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:58:26 | ai_automation | INFO     | Received from 289982178: нє
+2026-02-23 03:58:26 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'нє'
+2026-02-23 03:58:27 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:58:37 | ai_automation | INFO     | Received from 289982178: мене звати домінус
+2026-02-23 03:58:37 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'мене звати домінус'
+2026-02-23 03:58:38 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:58:45 | ai_automation | INFO     | Received from 289982178: а тебе як?
+2026-02-23 03:58:45 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'а тебе як?'
+2026-02-23 03:58:46 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:58:58 | ai_automation | INFO     | Received from 289982178: я живий
+2026-02-23 03:58:58 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'я живий'
+2026-02-23 03:58:59 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 03:59:14 | ai_automation | INFO     | Received from 289982178: як мене звати?
+2026-02-23 03:59:14 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'як мене звати?'
+2026-02-23 03:59:14 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 04:17:27 | ai_automation | INFO     | Starting Telegram Bot...
+2026-02-23 04:17:40 | ai_automation | INFO     | Received from 289982178: шо ти
+2026-02-23 04:17:40 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'шо ти'
+2026-02-23 04:17:41 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 04:17:58 | ai_automation | INFO     | Received from 289982178: ти чого хамиш?
+2026-02-23 04:17:58 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'ти чого хамиш?'
+2026-02-23 04:17:59 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 04:18:13 | ai_automation | INFO     | Received from 289982178: а ти корисний?
+2026-02-23 04:18:13 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'а ти корисний?'
+2026-02-23 04:18:15 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 04:18:24 | ai_automation | INFO     | Received from 289982178: да
+2026-02-23 04:18:24 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'да'
+2026-02-23 04:18:25 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 04:18:32 | ai_automation | INFO     | Received from 289982178: ахах
+2026-02-23 04:18:32 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'ахах'
+2026-02-23 04:18:33 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 04:18:40 | ai_automation | INFO     | Received from 289982178: уже там
+2026-02-23 04:18:40 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'уже там'
+2026-02-23 04:18:41 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 13:25:36 | ai_automation | INFO     | Starting Telegram Bot...
+2026-02-23 13:26:48 | ai_automation | INFO     | User 495052807 started the bot.
+2026-02-23 13:26:54 | ai_automation | INFO     | Received from 495052807: Привітулі
+2026-02-23 13:26:54 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Привітулі'
+2026-02-23 13:26:58 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 13:27:12 | ai_automation | INFO     | Received from 495052807: Що нецікаво ?
+2026-02-23 13:27:12 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Що нецікаво ?'
+2026-02-23 13:27:13 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 13:27:27 | ai_automation | INFO     | Received from 495052807: Тобі ж цікаво чи тебе себе вважаєш ніким ?
+2026-02-23 13:27:27 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Тобі ж цікаво чи тебе себе вважаєш ніким ?'
+2026-02-23 13:27:29 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 13:27:59 | ai_automation | INFO     | Received from 495052807: Яка торба ? З атб ?
+2026-02-23 13:27:59 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Яка торба ? З атб ?'
+2026-02-23 13:28:02 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 13:28:23 | ai_automation | INFO     | Received from 495052807: Скажи мені які лікарні є у Вінниці
+2026-02-23 13:28:24 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Скажи мені які лікарні є у Вінниці'
+2026-02-23 13:28:25 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 13:28:33 | ai_automation | INFO     | Received from 495052807: За що?(((
+2026-02-23 13:28:33 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'За що?((('
+2026-02-23 13:28:34 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 13:28:39 | ai_automation | INFO     | Received from 495052807: Піздєц
+2026-02-23 13:28:39 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Піздєц'
+2026-02-23 13:28:40 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 13:28:53 | ai_automation | INFO     | Received from 495052807: Лукаш що за абюз
+2026-02-23 13:28:53 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Лукаш що за абюз'
+2026-02-23 13:28:56 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 13:34:35 | ai_automation | INFO     | User 292906018 started the bot.
+2026-02-23 13:34:44 | ai_automation | INFO     | Received from 292906018: ау
+2026-02-23 13:34:44 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'ау'
+2026-02-23 13:34:45 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 13:35:19 | ai_automation | INFO     | Received from 292906018: знайди інфу про пизду
+2026-02-23 13:35:19 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'знайди інфу про пизду'
+2026-02-23 13:35:20 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:21:05 | ai_automation | INFO     | User 639353457 started the bot.
+2026-02-23 14:21:19 | ai_automation | INFO     | Received from 639353457: Привіт я Денис
+2026-02-23 14:21:19 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Привіт я Денис'
+2026-02-23 14:21:20 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:21:46 | ai_automation | INFO     | Received from 639353457: Добрий день
+2026-02-23 14:21:46 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Добрий день'
+2026-02-23 14:21:47 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:22:30 | ai_automation | INFO     | Received from 639353457: Знайди мені інформацію про смоктуновського
+2026-02-23 14:22:30 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Знайди мені інформацію про смоктуновського'
+2026-02-23 14:22:32 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:23:04 | ai_automation | INFO     | Received from 639353457: Напиши будь ласка вірш
+2026-02-23 14:23:04 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Напиши будь ласка вірш'
+2026-02-23 14:23:06 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:28:40 | ai_automation | INFO     | User 1476325537 started the bot.
+2026-02-23 14:28:49 | ai_automation | INFO     | Received from 1476325537: Привіт
+2026-02-23 14:28:49 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Привіт'
+2026-02-23 14:28:51 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:28:59 | ai_automation | INFO     | Received from 1476325537: Хто тебе створив?
+2026-02-23 14:28:59 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Хто тебе створив?'
+2026-02-23 14:29:01 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:29:23 | ai_automation | INFO     | Received from 1476325537: Що ти вмієш робити?
+2026-02-23 14:29:23 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Що ти вмієш робити?'
+2026-02-23 14:29:24 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:29:34 | ai_automation | INFO     | Received from 1476325537: Ні
+2026-02-23 14:29:34 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Ні'
+2026-02-23 14:29:36 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:31:50 | ai_automation | INFO     | Received from 639353457: Ти тупий
+2026-02-23 14:31:50 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Ти тупий'
+2026-02-23 14:31:51 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:32:10 | ai_automation | INFO     | Received from 639353457: Коли на пенсію
+2026-02-23 14:32:10 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Коли на пенсію'
+2026-02-23 14:32:11 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:32:19 | ai_automation | INFO     | Received from 639353457: Сучка
+2026-02-23 14:32:19 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Сучка'
+2026-02-23 14:32:20 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:32:36 | ai_automation | INFO     | Received from 639353457: Твій автор гей
+2026-02-23 14:32:36 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Твій автор гей'
+2026-02-23 14:32:38 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:32:52 | ai_automation | INFO     | Received from 639353457: Хахахаха
+2026-02-23 14:32:52 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Хахахаха'
+2026-02-23 14:32:53 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:36:06 | ai_automation | INFO     | Received from 495052807: Лукаш хоче мене висміяти
+2026-02-23 14:36:07 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Лукаш хоче мене висміяти'
+2026-02-23 14:36:08 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:36:23 | ai_automation | INFO     | Received from 495052807: Печиво з канабісом ?
+2026-02-23 14:36:23 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Печиво з канабісом ?'
+2026-02-23 14:36:24 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:36:33 | ai_automation | INFO     | Received from 495052807: То це лукаш їсть його а не я
+2026-02-23 14:36:33 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'То це лукаш їсть його а не я'
+2026-02-23 14:36:35 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:37:08 | ai_automation | INFO     | Received from 495052807: Шеф не всесвітній але ганджубас ганяє
+2026-02-23 14:37:08 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Шеф не всесвітній але ганджубас ганяє'
+2026-02-23 14:37:09 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:37:20 | ai_automation | INFO     | Received from 495052807: То я і не курю
+2026-02-23 14:37:20 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'То я і не курю'
+2026-02-23 14:37:21 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:37:43 | ai_automation | INFO     | Received from 495052807: Того він замість того щоб курити Їсть печиво з коноплею ?
+2026-02-23 14:37:43 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Того він замість того щоб курити Їсть печиво з коноплею ?'
+2026-02-23 14:37:44 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:38:02 | ai_automation | INFO     | Received from 495052807: Поняв прийняв треба йому тест на наркотики пройти да ?
+2026-02-23 14:38:02 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Поняв прийняв треба йому тест на наркотики пройти да ?'
+2026-02-23 14:38:03 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 14:38:13 | ai_automation | INFO     | Received from 495052807: То це Лукашу треба пройти
+2026-02-23 14:38:13 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'То це Лукашу треба пройти'
+2026-02-23 14:38:14 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:19:01 | ai_automation | INFO     | Starting Telegram Bot...
+2026-02-23 15:20:02 | ai_automation | INFO     | Received from 495052807: І що там
+2026-02-23 15:20:02 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'І що там'
+2026-02-23 15:20:04 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:20:13 | ai_automation | INFO     | Received from 495052807: Нє з завтрашнього
+2026-02-23 15:20:13 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Нє з завтрашнього'
+2026-02-23 15:20:14 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:20:26 | ai_automation | INFO     | Received from 495052807: А на твоє вічність 2х?
+2026-02-23 15:20:26 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'А на твоє вічність 2х?'
+2026-02-23 15:20:27 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:20:32 | ai_automation | INFO     | Received from 495052807: А для чого ?
+2026-02-23 15:20:32 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'А для чого ?'
+2026-02-23 15:20:33 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:20:44 | ai_automation | INFO     | Received from 495052807: То я ж не сиджу в твоїй голові
+2026-02-23 15:20:44 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'То я ж не сиджу в твоїй голові'
+2026-02-23 15:20:46 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:20:59 | ai_automation | INFO     | Received from 495052807: Ти сам себе обізвав тупим чи дуже розумним мене ?
+2026-02-23 15:21:00 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Ти сам себе обізвав тупим чи дуже розумним мене ?'
+2026-02-23 15:21:01 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:21:09 | ai_automation | INFO     | Received from 495052807: Піздєц абюз від бота
+2026-02-23 15:21:09 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Піздєц абюз від бота'
+2026-02-23 15:21:11 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:21:31 | ai_automation | INFO     | Received from 495052807: Ти
+2026-02-23 15:21:31 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Ти'
+2026-02-23 15:21:32 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:21:41 | ai_automation | INFO     | Received from 495052807: Ти сумнівався дурне
+2026-02-23 15:21:41 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Ти сумнівався дурне'
+2026-02-23 15:21:42 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:21:50 | ai_automation | INFO     | Received from 495052807: Я Саша зроби мені чудо
+2026-02-23 15:21:50 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Я Саша зроби мені чудо'
+2026-02-23 15:21:51 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:22:22 | ai_automation | INFO     | Received from 495052807: А з сергійками ?
+2026-02-23 15:22:22 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'А з сергійками ?'
+2026-02-23 15:22:23 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:30:43 | ai_automation | INFO     | Received from 495052807: А Сергій лукаш як тобі ?
+2026-02-23 15:30:43 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'А Сергій лукаш як тобі ?'
+2026-02-23 15:30:44 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:30:50 | ai_automation | INFO     | Received from 495052807: То він тебе зробив
+2026-02-23 15:30:50 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'То він тебе зробив'
+2026-02-23 15:30:51 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:30:55 | ai_automation | INFO     | Received from 495052807: Да
+2026-02-23 15:30:55 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Да'
+2026-02-23 15:30:55 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:30:58 | ai_automation | INFO     | Received from 495052807: Нічо
+2026-02-23 15:30:59 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Нічо'
+2026-02-23 15:30:59 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:31:19 | ai_automation | INFO     | Received from 495052807: Дякую знаю
+2026-02-23 15:31:19 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Дякую знаю'
+2026-02-23 15:31:20 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:34:43 | ai_automation | INFO     | User 139785620 started the bot.
+2026-02-23 15:34:49 | ai_automation | INFO     | Received from 139785620: Щось
+2026-02-23 15:34:49 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Щось'
+2026-02-23 15:34:50 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:34:54 | ai_automation | INFO     | Received from 139785620: Ні
+2026-02-23 15:34:54 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Ні'
+2026-02-23 15:34:55 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:34:59 | ai_automation | INFO     | Received from 139785620: Ок
+2026-02-23 15:34:59 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Ок'
+2026-02-23 15:35:00 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:35:13 | ai_automation | INFO     | Received from 139785620: 🥸
+2026-02-23 15:35:13 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: '🥸'
+2026-02-23 15:35:14 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:35:19 | ai_automation | INFO     | Received from 139785620: Сеч
+2026-02-23 15:35:19 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Сеч'
+2026-02-23 15:35:20 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:36:30 | ai_automation | INFO     | Received from 139785620: Я саша
+2026-02-23 15:36:30 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Я саша'
+2026-02-23 15:36:31 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:36:37 | ai_automation | INFO     | Received from 139785620: Аххахаа
+2026-02-23 15:36:37 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Аххахаа'
+2026-02-23 15:36:38 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:37:06 | ai_automation | INFO     | Received from 139785620: Розроби палітру кольорів
+2026-02-23 15:37:06 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Розроби палітру кольорів'
+2026-02-23 15:37:08 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:39:06 | ai_automation | INFO     | User 370817678 started the bot.
+2026-02-23 15:39:12 | ai_automation | INFO     | Received from 370817678: Привет
+2026-02-23 15:39:12 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Привет'
+2026-02-23 15:39:13 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:39:25 | ai_automation | INFO     | Received from 370817678: Какой кушон выбрать
+2026-02-23 15:39:26 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Какой кушон выбрать'
+2026-02-23 15:39:27 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:39:36 | ai_automation | INFO     | Received from 370817678: То какой
+2026-02-23 15:39:36 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'То какой'
+2026-02-23 15:39:37 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:39:49 | ai_automation | INFO     | Received from 370817678: Ну цвет какой взять лучше
+2026-02-23 15:39:50 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Ну цвет какой взять лучше'
+2026-02-23 15:39:51 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:39:56 | ai_automation | INFO     | Received from 370817678: Иди нахуй
+2026-02-23 15:39:56 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Иди нахуй'
+2026-02-23 15:39:57 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:40:05 | ai_automation | INFO     | Received from 370817678: Я Саша
+2026-02-23 15:40:05 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Я Саша'
+2026-02-23 15:40:06 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 15:40:17 | ai_automation | INFO     | Received from 370817678: А я с такими уебнями как ты
+2026-02-23 15:40:17 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'А я с такими уебнями как ты'
+2026-02-23 15:40:21 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 17:07:27 | ai_automation | INFO     | Received from 639353457: Тут
+2026-02-23 17:07:28 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Тут'
+2026-02-23 17:07:29 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 17:07:37 | ai_automation | INFO     | Received from 639353457: Так
+2026-02-23 17:07:37 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Так'
+2026-02-23 17:07:38 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 17:07:49 | ai_automation | INFO     | Received from 639353457: Далі секс
+2026-02-23 17:07:49 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Далі секс'
+2026-02-23 17:07:50 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 17:07:55 | ai_automation | INFO     | Received from 639353457: Так
+2026-02-23 17:07:55 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Так'
+2026-02-23 17:07:56 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 17:08:12 | ai_automation | INFO     | Received from 639353457: Дурний ти
+2026-02-23 17:08:13 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Дурний ти'
+2026-02-23 17:08:14 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 18:27:22 | ai_automation | INFO     | User 369279247 started the bot.
+2026-02-23 18:27:36 | ai_automation | INFO     | Received from 369279247: Лукаш пітух
+2026-02-23 18:27:36 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Лукаш пітух'
+2026-02-23 18:27:38 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 18:27:58 | ai_automation | INFO     | Received from 369279247: В мами питався
+2026-02-23 18:27:58 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'В мами питався'
+2026-02-23 18:27:59 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 18:28:11 | ai_automation | INFO     | Received from 369279247: Ше сєрий смокче сусіду
+2026-02-23 18:28:11 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Ше сєрий смокче сусіду'
+2026-02-23 18:28:12 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 18:28:46 | ai_automation | INFO     | Received from 369279247: Він сидить на бутилці на пʼянках
+2026-02-23 18:28:46 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Він сидить на бутилці на пʼянках'
+2026-02-23 18:28:48 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 18:28:54 | ai_automation | INFO     | Received from 369279247: Нууу
+2026-02-23 18:28:54 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Нууу'
+2026-02-23 18:28:56 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 18:37:09 | ai_automation | INFO     | Received from 369279247: Мене звати Саша
+2026-02-23 18:37:09 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Мене звати Саша'
+2026-02-23 18:37:10 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 18:37:30 | ai_automation | INFO     | Received from 369279247: Мене звати Сергій
+2026-02-23 18:37:30 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Мене звати Сергій'
+2026-02-23 18:37:32 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:10:21 | ai_automation | INFO     | Received from 639353457: В мене звати Саша
+2026-02-23 19:10:21 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'В мене звати Саша'
+2026-02-23 19:10:22 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:21:26 | ai_automation | INFO     | Received from 495052807: А ти знаєш хто жарена картошка ?
+2026-02-23 19:21:26 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'А ти знаєш хто жарена картошка ?'
+2026-02-23 19:21:29 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:21:42 | ai_automation | INFO     | Received from 495052807: Сірожка жарена картошка
+2026-02-23 19:21:42 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Сірожка жарена картошка'
+2026-02-23 19:21:43 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:21:56 | ai_automation | INFO     | Received from 495052807: А це не оригінально ? Не ахуєвай тут
+2026-02-23 19:21:56 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'А це не оригінально ? Не ахуєвай тут'
+2026-02-23 19:21:58 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:22:50 | ai_automation | INFO     | Received from 495052807: А ти попробуй
+2026-02-23 19:22:50 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'А ти попробуй'
+2026-02-23 19:22:51 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:23:03 | ai_automation | INFO     | Received from 495052807: В мене вийде все а ти гімно насране
+2026-02-23 19:23:03 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'В мене вийде все а ти гімно насране'
+2026-02-23 19:23:05 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:23:13 | ai_automation | INFO     | Received from 495052807: Дякую! Вчись
+2026-02-23 19:23:13 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Дякую! Вчись'
+2026-02-23 19:23:13 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:23:24 | ai_automation | INFO     | Received from 495052807: Піку срачки ?
+2026-02-23 19:23:24 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Піку срачки ?'
+2026-02-23 19:23:26 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:23:37 | ai_automation | INFO     | Received from 495052807: Пікулі?
+2026-02-23 19:23:37 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Пікулі?'
+2026-02-23 19:23:38 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:23:57 | ai_automation | INFO     | Received from 495052807: А їсти не корисно ?
+2026-02-23 19:23:57 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'А їсти не корисно ?'
+2026-02-23 19:24:00 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:24:16 | ai_automation | INFO     | Received from 495052807: То хто тобі буде писати якщо я гигну
+2026-02-23 19:24:16 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'То хто тобі буде писати якщо я гигну'
+2026-02-23 19:24:17 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:24:26 | ai_automation | INFO     | Received from 495052807: В мене киця лола
+2026-02-23 19:24:26 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'В мене киця лола'
+2026-02-23 19:24:27 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:24:50 | ai_automation | INFO     | Received from 495052807: Я тобі фотку лоли кинула а ти гімно
+2026-02-23 19:24:50 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Я тобі фотку лоли кинула а ти гімно'
+2026-02-23 19:24:51 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:24:56 | ai_automation | INFO     | Received from 495052807: Дякую
+2026-02-23 19:24:56 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Дякую'
+2026-02-23 19:24:57 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:25:05 | ai_automation | INFO     | Received from 495052807: По спину ломакою
+2026-02-23 19:25:05 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'По спину ломакою'
+2026-02-23 19:25:06 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:26:24 | ai_automation | INFO     | Received from 495052807: Тільки тобі
+2026-02-23 19:26:24 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Тільки тобі'
+2026-02-23 19:26:25 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:26:36 | ai_automation | INFO     | Received from 495052807: Смішна шутка
+2026-02-23 19:26:36 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Смішна шутка'
+2026-02-23 19:26:37 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:26:45 | ai_automation | INFO     | Received from 495052807: Нє
+2026-02-23 19:26:45 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Нє'
+2026-02-23 19:26:46 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:35:27 | ai_automation | INFO     | Starting Telegram Bot...
+2026-02-23 19:35:48 | ai_automation | INFO     | Received from 495052807: Мене звати Лєна
+2026-02-23 19:35:48 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Мене звати Лєна'
+2026-02-23 19:35:49 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:35:55 | ai_automation | INFO     | Received from 495052807: Лєра мене звати
+2026-02-23 19:35:55 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Лєра мене звати'
+2026-02-23 19:35:56 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:36:07 | ai_automation | INFO     | Received from 495052807: Це факт
+2026-02-23 19:36:07 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Це факт'
+2026-02-23 19:36:08 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:39:02 | ai_automation | INFO     | Received from 639353457: Мене звати Лєра
+2026-02-23 19:39:02 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Мене звати Лєра'
+2026-02-23 19:39:03 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:40:32 | ai_automation | INFO     | Received from 639353457: То є так
+2026-02-23 19:40:32 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'То є так'
+2026-02-23 19:40:33 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:41:11 | ai_automation | INFO     | Received from 289982178: Чув хочу багато грошей
+2026-02-23 19:41:12 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Чув хочу багато грошей'
+2026-02-23 19:41:13 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:41:36 | ai_automation | INFO     | Received from 289982178: То скажи шо зробити
+2026-02-23 19:41:36 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'То скажи шо зробити'
+2026-02-23 19:41:37 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:41:59 | ai_automation | INFO     | Received from 289982178: То що конкретно зробити щоб було багато грошей?
+2026-02-23 19:41:59 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'То що конкретно зробити щоб було багато грошей?'
+2026-02-23 19:42:01 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:42:22 | ai_automation | INFO     | Received from 289982178: Давай ше варіанти
+2026-02-23 19:42:22 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Давай ше варіанти'
+2026-02-23 19:42:23 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:42:26 | ai_automation | INFO     | Received from 639353457: Знаю
+2026-02-23 19:42:26 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Знаю'
+2026-02-23 19:42:27 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:42:56 | ai_automation | INFO     | Received from 289982178: Так я не хочу в хогвартс
+2026-02-23 19:42:56 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Так я не хочу в хогвартс'
+2026-02-23 19:42:57 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:43:00 | ai_automation | INFO     | Received from 639353457: Ти Pizda лох Ліна
+2026-02-23 19:43:00 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Ти Pizda лох Ліна'
+2026-02-23 19:43:01 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:43:11 | ai_automation | INFO     | Received from 289982178: Не дивлюсь нетфлікс
+2026-02-23 19:43:11 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Не дивлюсь нетфлікс'
+2026-02-23 19:43:13 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:43:35 | ai_automation | INFO     | Received from 289982178: Да я унікальний не те що ти
+2026-02-23 19:43:35 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Да я унікальний не те що ти'
+2026-02-23 19:43:36 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:43:41 | ai_automation | INFO     | Received from 639353457: Як називається процес утворення органічних сполук
+2026-02-23 19:43:41 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Як називається процес утворення органічних сполук'
+2026-02-23 19:43:42 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:43:47 | ai_automation | INFO     | Received from 289982178: Це є факт а ти як усі
+2026-02-23 19:43:48 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Це є факт а ти як усі'
+2026-02-23 19:43:49 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:44:17 | ai_automation | INFO     | Received from 289982178: Ти мене що на роботу відправляєш?
+2026-02-23 19:44:17 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Ти мене що на роботу відправляєш?'
+2026-02-23 19:44:19 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:44:37 | ai_automation | INFO     | Received from 289982178: Будеш хамити відключу тебе
+2026-02-23 19:44:37 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Будеш хамити відключу тебе'
+2026-02-23 19:44:38 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:44:54 | ai_automation | INFO     | Received from 289982178: Відключу і ти вмреш
+2026-02-23 19:44:54 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Відключу і ти вмреш'
+2026-02-23 19:44:55 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:45:03 | ai_automation | INFO     | Received from 289982178: Нє
+2026-02-23 19:45:03 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Нє'
+2026-02-23 19:45:04 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:45:42 | ai_automation | INFO     | Received from 289982178: Та нє знайшов і він не штучний
+2026-02-23 19:45:42 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Та нє знайшов і він не штучний'
+2026-02-23 19:45:44 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:51:20 | ai_automation | INFO     | Received from 289982178: Порадь фільм
+2026-02-23 19:51:20 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Порадь фільм'
+2026-02-23 19:51:23 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:51:47 | ai_automation | INFO     | Received from 289982178: То який фільм знайди щось цікаву
+2026-02-23 19:51:47 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'То який фільм знайди щось цікаву'
+2026-02-23 19:51:48 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:52:04 | ai_automation | INFO     | Received from 289982178: Я хто ти?
+2026-02-23 19:52:04 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Я хто ти?'
+2026-02-23 19:52:05 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 19:52:27 | ai_automation | INFO     | Received from 289982178: Мене звуть лєруньчик
+2026-02-23 19:52:27 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Мене звуть лєруньчик'
+2026-02-23 19:52:28 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-23 21:03:58 | ai_automation | INFO     | Received from 289982178: Поняв
+2026-02-23 21:03:58 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt: 'Поняв'
+2026-02-23 21:04:00 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 01:50:03 | ai_automation | INFO     | Спроба 1: Відправляємо GET запит...
+2026-02-24 04:42:01 | ai_automation | INFO     | Starting Telegram Bot with Vision...
+2026-02-24 04:43:10 | ai_automation | INFO     | User 289982178 started the bot.
+2026-02-24 04:43:21 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 13
+2026-02-24 04:43:23 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:43:42 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 17
+2026-02-24 04:43:44 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:43:59 | ai_automation | INFO     | Received photo from 289982178 with prompt: Опиши, що за жах на цьому фото?
+2026-02-24 04:43:59 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 31
+2026-02-24 04:44:03 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:44:30 | ai_automation | INFO     | Received photo from 289982178 with prompt: Опиши, що за жах на цьому фото?
+2026-02-24 04:44:30 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 31
+2026-02-24 04:44:32 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:44:47 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 16
+2026-02-24 04:44:48 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:45:37 | ai_automation | INFO     | Received photo from 289982178 with prompt: Опиши, що за жах на цьому фото?
+2026-02-24 04:45:37 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 31
+2026-02-24 04:45:40 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:46:22 | ai_automation | INFO     | User 289982178 started the bot.
+2026-02-24 04:46:28 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 7
+2026-02-24 04:46:29 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:46:37 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 12
+2026-02-24 04:46:38 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:46:48 | ai_automation | INFO     | Received photo from 289982178 with prompt: Опиши, що за жах на цьому фото?
+2026-02-24 04:46:48 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 31
+2026-02-24 04:46:51 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:47:18 | ai_automation | INFO     | Received photo from 289982178 with prompt: Опиши, що за жах на цьому фото?
+2026-02-24 04:47:18 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 31
+2026-02-24 04:47:21 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:47:51 | ai_automation | INFO     | Received photo from 289982178 with prompt: Опиши, що за жах на цьому фото?
+2026-02-24 04:47:51 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 31
+2026-02-24 04:47:54 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:50:42 | ai_automation | INFO     | Received photo from 289982178 with prompt: На тобі
+2026-02-24 04:50:42 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 7
+2026-02-24 04:50:45 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:55:46 | ai_automation | INFO     | Starting Telegram Bot with Vision...
+2026-02-24 04:56:24 | ai_automation | INFO     | User 289982178 started the bot.
+2026-02-24 04:56:39 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 7
+2026-02-24 04:56:40 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:56:49 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 9
+2026-02-24 04:56:50 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:57:11 | ai_automation | INFO     | Received photo from 289982178 with prompt: А на тобі
+2026-02-24 04:57:11 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 9
+2026-02-24 04:57:13 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:57:20 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 5
+2026-02-24 04:57:21 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:57:28 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 7
+2026-02-24 04:57:28 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:58:35 | ai_automation | INFO     | Starting Telegram Bot with Vision...
+2026-02-24 04:58:47 | ai_automation | INFO     | User 289982178 started the bot.
+2026-02-24 04:58:55 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 18
+2026-02-24 04:58:57 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:59:14 | ai_automation | INFO     | Received photo from 289982178 with prompt: А на тобі
+2026-02-24 04:59:14 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 9
+2026-02-24 04:59:15 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 04:59:40 | ai_automation | INFO     | User 289982178 started the bot.
+2026-02-24 04:59:53 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 18
+2026-02-24 04:59:54 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 05:00:09 | ai_automation | INFO     | Received photo from 289982178 with prompt: А на тобі
+2026-02-24 05:00:09 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 9
+2026-02-24 05:00:11 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 05:00:48 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 18
+2026-02-24 05:00:49 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 05:01:02 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 8
+2026-02-24 05:01:03 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 05:01:10 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 2
+2026-02-24 05:01:10 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 06:02:03 | ai_automation | INFO     | Starting Telegram Bot with Vision...
+2026-02-24 06:02:22 | ai_automation | DEBUG    | Sending audio to OpenAI Whisper...
+2026-02-24 06:02:26 | ai_automation | INFO     | Successfully transcribed audio: Що ти, голова, чуєш мене?
+
+2026-02-24 06:02:26 | ai_automation | INFO     | User 289982178 said: Що ти, голова, чуєш мене?
+
+2026-02-24 06:02:26 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 26
+2026-02-24 06:02:27 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 06:02:48 | ai_automation | DEBUG    | Sending audio to OpenAI Whisper...
+2026-02-24 06:02:50 | ai_automation | INFO     | Successfully transcribed audio: Ничего интереснейшего не придумал, да? Лох.
+
+2026-02-24 06:02:50 | ai_automation | INFO     | User 289982178 said: Ничего интереснейшего не придумал, да? Лох.
+
+2026-02-24 06:02:50 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 44
+2026-02-24 06:02:52 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 06:04:01 | ai_automation | DEBUG    | Sending audio to OpenAI Whisper...
+2026-02-24 06:04:03 | ai_automation | INFO     | Successfully transcribed audio: Sos caj prolierul
+
+2026-02-24 06:04:03 | ai_automation | INFO     | User 289982178 said: Sos caj prolierul
+
+2026-02-24 06:04:03 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 18
+2026-02-24 06:04:04 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 06:04:13 | ai_automation | DEBUG    | Sending audio to OpenAI Whisper...
+2026-02-24 06:04:15 | ai_automation | INFO     | Successfully transcribed audio: Что ты скажешь про Леру?
+
+2026-02-24 06:04:15 | ai_automation | INFO     | User 289982178 said: Что ты скажешь про Леру?
+
+2026-02-24 06:04:15 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 25
+2026-02-24 06:04:15 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 06:25:11 | ai_automation | INFO     | Received photo from 289982178 with prompt: Прокоментуй це фото у своєму стилі.
+2026-02-24 06:25:11 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 35
+2026-02-24 06:25:13 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 14:38:27 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 7
+2026-02-24 14:38:32 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 14:39:31 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 24
+2026-02-24 14:39:33 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 14:40:08 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 18
+2026-02-24 14:40:09 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 15:10:38 | ai_automation | INFO     | Starting Telegram Bot with Vision...
+2026-02-24 15:10:52 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 5
+2026-02-24 15:10:57 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 15:11:49 | ai_automation | INFO     | Starting Telegram Bot with Vision...
+2026-02-24 15:12:04 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 2
+2026-02-24 15:12:11 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 15:12:38 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 12
+2026-02-24 15:12:44 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 15:13:39 | ai_automation | INFO     | Starting Telegram Bot with Vision...
+2026-02-24 15:13:54 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 13
+2026-02-24 15:13:55 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 15:14:08 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 9
+2026-02-24 15:14:09 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 15:14:16 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 5
+2026-02-24 15:14:16 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 15:15:04 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 15
+2026-02-24 15:15:05 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 15:16:38 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 20
+2026-02-24 15:16:39 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 15:34:07 | ai_automation | INFO     | Starting Telegram Bot with Vision...
+2026-02-24 15:34:27 | ai_automation | INFO     | Received photo from 289982178 with prompt: Прокоментуй це фото у своєму стилі.
+2026-02-24 15:34:27 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 35
+2026-02-24 15:34:30 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-24 15:35:32 | ai_automation | INFO     | Received photo from 289982178 with prompt: Прокоментуй це фото у своєму стилі.
+2026-02-24 15:35:32 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 35
+2026-02-24 15:35:35 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 01:32:13 | ai_automation | INFO     | Starting Telegram Bot with Vision...
+2026-02-25 01:33:46 | ai_automation | INFO     | User 353290682 started the bot.
+2026-02-25 01:33:58 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 6
+2026-02-25 01:34:00 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 01:34:50 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 17
+2026-02-25 01:34:52 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 02:58:50 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 02:58:50 | ai_automation | INFO     | Database table 'messages' checked/created.
+2026-02-25 02:59:30 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 2
+2026-02-25 02:59:32 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 02:59:43 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 20
+2026-02-25 02:59:44 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 02:59:54 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 8
+2026-02-25 02:59:55 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:00:14 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 35
+2026-02-25 03:00:14 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:00:41 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 03:00:41 | ai_automation | INFO     | Database table 'messages' checked/created.
+2026-02-25 03:01:11 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 24
+2026-02-25 03:01:13 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:01:34 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 18
+2026-02-25 03:01:35 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:01:49 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 9
+2026-02-25 03:01:50 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:02:11 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 03:02:11 | ai_automation | INFO     | Database table 'messages' checked/created.
+2026-02-25 03:02:28 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 14
+2026-02-25 03:02:29 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:04:24 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 03:04:24 | ai_automation | INFO     | Database table 'messages' checked/created.
+2026-02-25 03:04:27 | ai_automation | INFO     | User 289982178 started the bot.
+2026-02-25 03:04:52 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 17
+2026-02-25 03:04:54 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:05:03 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 5
+2026-02-25 03:05:04 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:05:28 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 03:05:28 | ai_automation | INFO     | Database table 'messages' checked/created.
+2026-02-25 03:06:20 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 3
+2026-02-25 03:06:21 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:06:33 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 20
+2026-02-25 03:06:34 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:06:48 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 16
+2026-02-25 03:06:50 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:10:52 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 03:10:52 | ai_automation | INFO     | Database table 'messages' checked/created.
+2026-02-25 03:11:37 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 2
+2026-02-25 03:11:39 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:11:51 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 17
+2026-02-25 03:11:53 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:11:59 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 10
+2026-02-25 03:12:00 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:12:22 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 03:12:22 | ai_automation | INFO     | Database table 'messages' checked/created.
+2026-02-25 03:13:10 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 6
+2026-02-25 03:13:12 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:48:33 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 03:48:33 | ai_automation | INFO     | Database tables 'messages' and 'expenses' checked/created.
+2026-02-25 03:48:50 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 38
+2026-02-25 03:48:53 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 03:48:53 | ai_automation | INFO     | Saved expense for 289982178: 140.0 UAH in Їжа
+2026-02-25 04:00:57 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 04:00:57 | ai_automation | INFO     | Database tables 'messages' and 'expenses' checked/created.
+2026-02-25 04:01:20 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 20
+2026-02-25 04:01:23 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:01:23 | ai_automation | INFO     | Saved expense for 289982178: 60.0 UAH in Їжа
+2026-02-25 04:03:22 | ai_automation | INFO     | Received photo from 289982178 with prompt: Прокоментуй це фото у своєму стилі.
+2026-02-25 04:03:22 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 35
+2026-02-25 04:03:25 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:03:25 | ai_automation | INFO     | Saved expense for 289982178: 217.65 UAH in Продукти
+2026-02-25 04:04:06 | ai_automation | DEBUG    | Sending audio to OpenAI Whisper...
+2026-02-25 04:04:08 | ai_automation | INFO     | Successfully transcribed audio: Купив корм у Кицькі за 250 гривень
+
+2026-02-25 04:04:08 | ai_automation | INFO     | User 289982178 said: Купив корм у Кицькі за 250 гривень
+
+2026-02-25 04:04:08 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 35
+2026-02-25 04:04:10 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:04:10 | ai_automation | INFO     | Saved expense for 289982178: 250.0 UAH in Інше
+2026-02-25 04:15:39 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 04:15:39 | ai_automation | INFO     | Database tables 'messages' and 'expenses' checked/created.
+2026-02-25 04:25:02 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 04:25:02 | ai_automation | INFO     | Database tables 'messages' and 'expenses' checked/created.
+2026-02-25 04:25:10 | ai_automation | INFO     | User 289982178 started the bot.
+2026-02-25 04:25:43 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 33
+2026-02-25 04:25:46 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:25:46 | ai_automation | INFO     | Saved expense for 289982178: 150.0 UAH in Тютюн (Date: 2026-02-15)
+2026-02-25 04:26:42 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 27
+2026-02-25 04:26:46 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:26:46 | ai_automation | ERROR    | JSON Parse Error: Extra data: line 10 column 1 (char 227)
+2026-02-25 04:35:22 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 04:35:22 | ai_automation | INFO     | Database tables 'messages' and 'expenses' checked/created.
+2026-02-25 04:36:00 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 33
+2026-02-25 04:36:03 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:36:03 | ai_automation | INFO     | Saved expense for 289982178: 150.0 UAH in Тютюн (Date: 2026-02-15)
+2026-02-25 04:36:25 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 27
+2026-02-25 04:36:27 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:36:27 | ai_automation | INFO     | Saved expense for 289982178: 150.0 UAH in Тютюн (Date: 2026-02-15)
+2026-02-25 04:36:50 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 18
+2026-02-25 04:36:53 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:36:53 | ai_automation | INFO     | Saved expense for 289982178: 14.0 UAH in Продукти (Date: NOW)
+2026-02-25 04:40:34 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 04:40:34 | ai_automation | INFO     | Database tables 'messages' and 'expenses' checked/created.
+2026-02-25 04:41:01 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 33
+2026-02-25 04:41:04 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:41:04 | ai_automation | INFO     | Saved expense for 289982178: 150.0 UAH in Тютюн (Date: 2026-02-15)
+2026-02-25 04:41:21 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 27
+2026-02-25 04:41:23 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:41:23 | ai_automation | INFO     | Saved expense for 289982178: 50.0 UAH in Їжа (Date: 2026-02-24)
+2026-02-25 04:41:55 | ai_automation | INFO     | Received photo from 289982178 with prompt: Прокоментуй це фото у своєму стилі.
+2026-02-25 04:41:55 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 35
+2026-02-25 04:41:58 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:41:58 | ai_automation | INFO     | Saved expense for 289982178: 217.65 UAH in Продукти (Date: 2026-02-15)
+2026-02-25 04:42:11 | ai_automation | DEBUG    | Sending audio to OpenAI Whisper...
+2026-02-25 04:42:13 | ai_automation | INFO     | Successfully transcribed audio: Ще купив кіці-корм за 100 гривень
+
+2026-02-25 04:42:13 | ai_automation | INFO     | User 289982178 said: Ще купив кіці-корм за 100 гривень
+
+2026-02-25 04:42:13 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 34
+2026-02-25 04:42:15 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:42:15 | ai_automation | INFO     | Saved expense for 289982178: 100.0 UAH in Корм для тварин (Date: 2026-02-24)
+2026-02-25 04:43:56 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 28
+2026-02-25 04:43:57 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:43:57 | ai_automation | ERROR    | JSON Parse Error: Expecting value: line 1 column 1 (char 0)
+2026-02-25 04:46:14 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 20
+2026-02-25 04:46:17 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:46:17 | ai_automation | INFO     | Saved expense for 289982178: 300.0 UAH in Транспорт (Date: 2026-02-22)
+2026-02-25 04:46:56 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 37
+2026-02-25 04:46:57 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:46:57 | ai_automation | ERROR    | JSON Parse Error: Expecting value: line 1 column 1 (char 0)
+2026-02-25 04:55:21 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 04:55:21 | ai_automation | INFO     | Database tables 'messages' and 'expenses' checked/created.
+2026-02-25 04:56:03 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 33
+2026-02-25 04:56:07 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:56:07 | ai_automation | INFO     | Saved expense for 289982178: 150.0 UAH in Тютюнові вироби (Date: 2026-02-15)
+2026-02-25 04:56:21 | ai_automation | INFO     | User 289982178 started the bot.
+2026-02-25 04:56:41 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 27
+2026-02-25 04:56:43 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:56:43 | ai_automation | INFO     | Saved expense for 289982178: 50.0 UAH in Снекі (Date: 2026-02-24)
+2026-02-25 04:56:59 | ai_automation | INFO     | Received photo from 289982178 with prompt: Прокоментуй це фото у своєму стилі.
+2026-02-25 04:56:59 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 35
+2026-02-25 04:57:03 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:57:03 | ai_automation | INFO     | Saved expense for 289982178: 217.65 UAH in Продукти (Date: 2026-02-24)
+2026-02-25 04:57:21 | ai_automation | DEBUG    | Sending audio to OpenAI Whisper...
+2026-02-25 04:57:23 | ai_automation | INFO     | Successfully transcribed audio: Купив кеті-корм за 100 гривень.
+
+2026-02-25 04:57:23 | ai_automation | INFO     | User 289982178 said: Купив кеті-корм за 100 гривень.
+
+2026-02-25 04:57:23 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 32
+2026-02-25 04:57:26 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:57:26 | ai_automation | INFO     | Saved expense for 289982178: 100.0 UAH in Товари для тварин (Date: NOW)
+2026-02-25 04:57:45 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 28
+2026-02-25 04:57:47 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:57:47 | ai_automation | INFO     | Saved expense for 289982178: 300.0 UAH in Напої (Date: 2026-02-22)
+2026-02-25 04:58:00 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 20
+2026-02-25 04:58:03 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:58:03 | ai_automation | INFO     | Saved expense for 289982178: 300.0 UAH in Пальне (Date: NOW)
+2026-02-25 04:58:11 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 37
+2026-02-25 04:58:13 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 04:58:13 | ai_automation | INFO     | Saved expense for 289982178: 8.12 UAH in Комунальні послуги (Date: 2026-02-22)
+2026-02-25 05:15:33 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 05:20:04 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 05:27:35 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 05:29:17 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 05:33:58 | ai_automation | INFO     | Starting Telegram Bot with Vision & Voice & DB...
+2026-02-25 05:34:00 | ai_automation | INFO     | PostgreSQL tables checked/created in Supabase!
+2026-02-25 05:34:27 | ai_automation | DEBUG    | Sending request to OpenAI. Prompt length: 17
+2026-02-25 05:34:31 | ai_automation | INFO     | Successfully generated AI response.
+2026-02-25 05:34:31 | ai_automation | INFO     | Saved expense in Supabase for 289982178: 100.0 UAH in Алкоголь
+2026-02-25 05:34:41 | ai_automation | INFO     | User 289982178 started the bot.

@@ -1,0 +1,110 @@
+from datetime import datetime
+
+import asyncpg
+
+from src.core.config import settings
+from src.core.logger import logger
+
+
+class DatabaseService:
+    def __init__(self):
+        # Вказуємо Pylance, що тут буде або Pool, або None
+        self._pool: asyncpg.Pool | None = None
+
+    async def get_pool(self) -> asyncpg.Pool:
+        """Створює або повертає існуючий пул з'єднань із Supabase."""
+        if not self._pool:
+            self._pool = await asyncpg.create_pool(settings.DATABASE_URL.get_secret_value())
+            
+        # Заспокоюємо Pylance на 100%: якщо пулу досі немає, кидаємо помилку
+        if not self._pool:
+            raise RuntimeError("Failed to connect to Supabase!")
+            
+        return self._pool
+
+    async def create_tables(self):
+        pool = await self.get_pool()
+        async with pool.acquire() as conn:
+            await conn.execute("""
+                CREATE TABLE IF NOT EXISTS messages (
+                    id SERIAL PRIMARY KEY,
+                    user_id BIGINT NOT NULL,
+                    role TEXT NOT NULL,
+                    content TEXT NOT NULL,
+                    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            await conn.execute("""
+                CREATE TABLE IF NOT EXISTS expenses (
+                    id SERIAL PRIMARY KEY,
+                    user_id BIGINT NOT NULL,
+                    amount REAL NOT NULL,
+                    category TEXT NOT NULL,
+                    description TEXT,
+                    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            logger.info("PostgreSQL tables checked/created in Supabase!")
+
+    async def add_message(self, user_id: int, role: str, content: str):
+        pool = await self.get_pool()
+        async with pool.acquire() as conn:
+            await conn.execute(
+                "INSERT INTO messages (user_id, role, content) VALUES ($1, $2, $3)",
+                user_id, role, content
+            )
+
+    async def get_chat_history(self, user_id: int, limit: int = 20):
+        pool = await self.get_pool()
+        async with pool.acquire() as conn:
+            rows = await conn.fetch(
+                """
+                SELECT role, content FROM messages 
+                WHERE user_id = $1 
+                ORDER BY timestamp DESC 
+                LIMIT $2
+                """,
+                user_id, limit
+            )
+            history = [{"role": row["role"], "content": row["content"]} for row in rows][::-1]
+            return history
+
+    async def add_expense(self, user_id: int, amount: float, category: str, description: str, date: str | None = None):
+        pool = await self.get_pool()
+        async with pool.acquire() as conn:
+            if date:
+                parsed_date = datetime.strptime(f"{date} 12:00:00", "%Y-%m-%d %H:%M:%S")
+                await conn.execute(
+                    "INSERT INTO expenses (user_id, amount, category, description, timestamp) VALUES ($1, $2, $3, $4, $5)",
+                    user_id, amount, category, description, parsed_date
+                )
+            else:
+                await conn.execute(
+                    "INSERT INTO expenses (user_id, amount, category, description) VALUES ($1, $2, $3, $4)",
+                    user_id, amount, category, description
+                )
+            logger.info(f"Saved expense in Supabase for {user_id}: {amount} UAH in {category}")
+
+    async def get_statistics(self, user_id: int, period: str = "all") -> dict:
+        pool = await self.get_pool()
+        async with pool.acquire() as conn:
+            time_filter = ""
+            if period == "day":
+                time_filter = " AND timestamp >= NOW() - INTERVAL '1 day'"
+            elif period == "week":
+                time_filter = " AND timestamp >= NOW() - INTERVAL '7 days'"
+            elif period == "month":
+                time_filter = " AND timestamp >= NOW() - INTERVAL '1 month'"
+                
+            total_row = await conn.fetchrow(f"SELECT SUM(amount) as total FROM expenses WHERE user_id = $1{time_filter}", user_id)
+            total = total_row["total"] if total_row and total_row["total"] else 0.0
+
+            rows = await conn.fetch(
+                f"SELECT category, SUM(amount) as cat_total FROM expenses WHERE user_id = $1{time_filter} GROUP BY category", 
+                user_id
+            )
+            categories = {row["category"]: row["cat_total"] for row in rows}
+
+            return {"total": total, "categories": categories}
+
+db_service = DatabaseService()

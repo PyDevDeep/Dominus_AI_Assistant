@@ -1,0 +1,13 @@
+# Virtual workflow
+venv/
+ENV/
+env/
+
+# Setting and keys
+.env
+.vscode/
+# Temp file Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.db
