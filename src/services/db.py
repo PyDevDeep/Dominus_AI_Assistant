@@ -36,6 +36,10 @@ class DatabaseService:
                     description TEXT,
                     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 );
+                CREATE TABLE IF NOT EXISTS user_limits (
+                    user_id BIGINT PRIMARY KEY,
+                    monthly_limit REAL NOT NULL
+                );
             """)
             logger.info("PostgreSQL tables checked/created!")
 
@@ -107,5 +111,20 @@ class DatabaseService:
                 user_id
             )
             return {"total": total, "categories": {r["category"]: r["cat_total"] for r in rows}}
+
+    async def set_user_limit(self, user_id: int, limit: float):
+        pool = await self.get_pool()
+        async with pool.acquire() as conn:
+            await conn.execute("""
+                INSERT INTO user_limits (user_id, monthly_limit) 
+                VALUES ($1, $2)
+                ON CONFLICT (user_id) DO UPDATE SET monthly_limit = $2
+            """, user_id, limit)
+
+    async def get_user_limit(self, user_id: int):
+        pool = await self.get_pool()
+        async with pool.acquire() as conn:
+            row = await conn.fetchrow("SELECT monthly_limit FROM user_limits WHERE user_id = $1", user_id)
+            return row["monthly_limit"] if row else None
 
 db_service = DatabaseService()

@@ -13,6 +13,7 @@ from aiohttp import web
 
 from src.core.config import settings
 from src.core.logger import logger
+from src.services.charts import create_expenses_chart
 from src.services.db import db_service
 from src.services.llm import llm_service
 
@@ -59,9 +60,8 @@ async def process_and_save_expense(user_id: int, llm_answer: str) -> str:
 
 stats_keyboard = ReplyKeyboardMarkup(
     keyboard=[
-        [KeyboardButton(text="📊 Витрати за день")],
-        [KeyboardButton(text="📊 Витрати за тиждень"), KeyboardButton(text="📊 Витрати за місяць")],
-        [KeyboardButton(text="🗑 Видалити останнє")]
+        [KeyboardButton(text="📊 Статистика (Графік)"), KeyboardButton(text="⚠️ Встановити ліміт")],
+        [KeyboardButton(text="📊 Витрати за місяць"), KeyboardButton(text="🗑 Видалити останнє")]
     ],
     resize_keyboard=True
 )
@@ -75,6 +75,48 @@ async def command_start_handler(message: types.Message):
         reply_markup=stats_keyboard
     )
 
+@dp.message(F.text == "⚠️ Встановити ліміт")
+async def ask_for_limit(message: types.Message):
+    await message.answer("Напиши суму ліміту на місяць (цифрами, наприклад: 15000):")
+
+@dp.message(lambda m: m.text and m.text.replace('.', '', 1).isdigit())
+async def process_limit_setting(message: types.Message):
+    if not message.from_user or not message.text:
+        return
+    limit = float(message.text)
+    await db_service.set_user_limit(message.from_user.id, limit)
+    await message.answer(f"✅ Ліміт {limit} UAH встановлено. Спробуй тільки його перевищити... 😈")
+
+@dp.message(F.text == "📊 Статистика (Графік)")
+async def send_chart_stats(message: types.Message):
+    if not message.from_user:
+        return
+    user_id = message.from_user.id
+    stats = await db_service.get_statistics(user_id, "month")
+    
+    if stats["total"] == 0:
+        await message.answer("Немає даних для графіка.")
+        return
+
+    chart_buf = create_expenses_chart(stats["categories"])
+    photo = types.BufferedInputFile(chart_buf.read(), filename="chart.png")
+    
+    limit = await db_service.get_user_limit(user_id)
+    status_text = f"Загалом: {stats['total']} UAH."
+    if limit:
+        percent = (stats['total'] / limit) * 100
+        status_text += f"\nЛіміт: {limit} UAH ({percent:.1f}%)"
+    
+    await message.answer_photo(photo, caption=status_text)
+
+async def check_limit_warning(user_id: int) -> str:
+    limit = await db_service.get_user_limit(user_id)
+    if limit:
+        stats = await db_service.get_statistics(user_id, "month")
+        if stats["total"] > limit:
+            return f"\n\n🚨 УВАГА! Ти пробив ліміт на {stats['total'] - limit} UAH! Зупинись, тварино! 😡"
+    return ""
+
 @dp.message(F.text.in_(["📊 Витрати за день", "📊 Витрати за тиждень", "📊 Витрати за місяць"]))
 async def button_stats_handler(message: types.Message):
     if not message.from_user or not message.text:
@@ -84,11 +126,14 @@ async def button_stats_handler(message: types.Message):
     period_name = "за весь час"
     
     if "день" in message.text:
-        period, period_name = "day", "за останні 24 години"
+        period = "day"
+        period_name = "за останні 24 години"
     elif "тиждень" in message.text:
-        period, period_name = "week", "за останні 7 днів"
+        period = "week"
+        period_name = "за останні 7 днів"
     elif "місяць" in message.text:
-        period, period_name = "month", "за останній місяць"
+        period = "month"
+        period_name = "за останній місяць"
         
     stats = await db_service.get_statistics(user_id, period)
     if stats["total"] == 0:
@@ -120,21 +165,19 @@ async def cmd_delete(message: types.Message):
     await message.answer("🗑 <b>Вибери запис для видалення:</b>", reply_markup=builder.as_markup())
 
 @dp.callback_query(F.data.startswith("del_"))
-
-@dp.callback_query(F.data.startswith("del_"))
 async def process_delete_callback(callback: types.CallbackQuery):
-    # Захист від порожніх даних (виправляє помилку split)
     if not callback.data:
         return
         
-    expense_id = int(callback.data.split("_")[1])
+    # Захист Pylance: явно вказуємо, що це рядок
+    cb_data_str = str(callback.data)
+    expense_id = int(cb_data_str.split("_")[1])
     await db_service.delete_expense(expense_id)
     
     await callback.answer("Видалено!")
-    
-    # Захист для редагування тексту (виправляє помилку edit_text)
     if isinstance(callback.message, types.Message):
         await callback.message.edit_text("✅ Запис видалено з бази!")
+
 @dp.message(F.photo)
 async def handle_photo(message: types.Message):
     if not message.from_user or not message.photo:
@@ -156,9 +199,11 @@ async def handle_photo(message: types.Message):
     answer = await llm_service.generate_response(prompt, SYSTEM_PROMPT, chat_history, image_base64)
     bot_reply = await process_and_save_expense(user_id, answer)
     
+    warning = await check_limit_warning(user_id)
+    
     await db_service.add_message(user_id, "user", f"[Фото]: {prompt}")
     await db_service.add_message(user_id, "assistant", answer)
-    await message.answer(bot_reply)
+    await message.answer(bot_reply + warning)
 
 @dp.message(F.voice | F.video_note)
 async def handle_audio(message: types.Message):
@@ -179,9 +224,11 @@ async def handle_audio(message: types.Message):
     answer = await llm_service.generate_response(transcribed_text, SYSTEM_PROMPT, chat_history)
     bot_reply = await process_and_save_expense(user_id, answer)
     
+    warning = await check_limit_warning(user_id)
+    
     await db_service.add_message(user_id, "user", f"[Голос]: {transcribed_text}")
     await db_service.add_message(user_id, "assistant", answer)
-    await message.answer(f"🎙 <i>{transcribed_text}</i>\n\n{bot_reply}")
+    await message.answer(f"🎙 <i>{transcribed_text}</i>\n\n{bot_reply}{warning}")
 
 @dp.message(F.text)
 async def handle_text(message: types.Message):
@@ -192,9 +239,11 @@ async def handle_text(message: types.Message):
     answer = await llm_service.generate_response(message.text, SYSTEM_PROMPT, chat_history)
     bot_reply = await process_and_save_expense(user_id, answer)
     
+    warning = await check_limit_warning(user_id)
+    
     await db_service.add_message(user_id, "user", message.text)
     await db_service.add_message(user_id, "assistant", answer)
-    await message.answer(bot_reply)
+    await message.answer(bot_reply + warning)
 
 async def handle_health_check(request):
     return web.Response(text="OK")
