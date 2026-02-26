@@ -162,15 +162,15 @@ async def button_stats_handler(message: types.Message):
     period = "all"
     period_name = "за весь час"
     
-    if "день" in message.text:
+    if message.text == "📊 Витрати за день":
         period = "day"
-        period_name = "за останні 24 години"
-    elif "тиждень" in message.text:
+        period_name = "за сьогодні"
+    elif message.text == "📊 Витрати за тиждень":
         period = "week"
         period_name = "за останні 7 днів"
-    elif "місяць" in message.text:
+    elif message.text == "📊 Витрати за місяць":
         period = "month"
-        period_name = "за останній місяць"
+        period_name = "за цей місяць"
         
     stats = await db_service.get_statistics(user_id, period)
     if stats["total"] == 0:
