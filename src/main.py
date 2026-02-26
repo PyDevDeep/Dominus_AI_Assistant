@@ -46,6 +46,7 @@ SYSTEM_PROMPT = """
 class UserSetupStates(StatesGroup):
     waiting_for_location = State()
     waiting_for_income = State()
+    waiting_for_limit = State()
 
 async def process_and_save_expense(user_id: int, llm_answer: str) -> str:
     try:
@@ -148,17 +149,38 @@ async def process_location_step(message: types.Message, state: FSMContext):
     )
 
 @dp.message(F.text == "⚠️ Встановити ліміт")
-async def ask_for_limit(message: types.Message):
-    await message.answer("Напиши суму ліміту на місяць (цифрами, наприклад: 15000):")
+async def ask_for_limit(message: types.Message, state: FSMContext):
+    await message.answer(
+        "Напиши суму ліміту на місяць (цифрами, наприклад 15000)",
+        reply_markup=types.ReplyKeyboardRemove()
+    )
+    # Переводимо бота в стан очікування ліміту
+    await state.set_state(UserSetupStates.waiting_for_limit)
 
-@dp.message(lambda m: m.text and m.text.replace('.', '', 1).isdigit())
-async def process_limit_setting(message: types.Message):
+@dp.message(UserSetupStates.waiting_for_limit)
+async def process_limit_setting(message: types.Message, state: FSMContext):
     if not message.from_user or not message.text:
         return
-    limit = float(message.text)
-    await db_service.set_user_limit(message.from_user.id, limit)
-    await message.answer(f"✅ Ліміт {limit} UAH встановлено. Спробуй тільки його перевищити... 😈")
+        
+    text = message.text.replace(',', '.').strip()
+    
+    # Перевіряємо, чи користувач ввів нормальне число
+    if not text.replace('.', '', 1).isdigit():
+        await message.answer("Це не схоже на число! Напиши ліміт цифрами.", reply_markup=stats_keyboard)
+        await state.clear()
+        return
 
+    limit = float(text)
+    await db_service.set_user_limit(message.from_user.id, limit)
+    
+    # Виходимо зі стану
+    await state.clear()
+    
+    await message.answer(
+        f"✅ Ліміт {limit} UAH встановлено. Спробуй тільки його перевищити... 😈",
+        reply_markup=stats_keyboard
+    )
+    
 @dp.message(F.text == "📊 Статистика (Графік)")
 async def send_chart_stats(message: types.Message):
     if not message.from_user:
@@ -167,7 +189,7 @@ async def send_chart_stats(message: types.Message):
     stats = await db_service.get_statistics(user_id, "month")
     
     period_name = "за цей місяць"
-    
+
     if stats["total"] == 0 and stats.get("total_income", 0) == 0:
         await message.answer(f"За період ({period_name}) фінансових рухів немає. Ти в комі?")
         return
