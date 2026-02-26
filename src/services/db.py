@@ -43,6 +43,13 @@ class DatabaseService:
                     monthly_limit REAL, 
                     timezone TEXT DEFAULT 'Europe/Kyiv'
                 );
+                CREATE TABLE IF NOT EXISTS incomes (
+                    id SERIAL PRIMARY KEY,
+                    user_id BIGINT NOT NULL,
+                    amount REAL NOT NULL,
+                    source TEXT,
+                    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );               
             """)
             logger.info("PostgreSQL tables checked/created!")
             
@@ -103,6 +110,14 @@ class DatabaseService:
                     user_id, amount, category, description
                 )
 
+    async def add_income(self, user_id: int, amount: float, source: str = "Різне"):
+        pool = await self.get_pool()
+        async with pool.acquire() as conn:
+            await conn.execute(
+                "INSERT INTO incomes (user_id, amount, source) VALUES ($1, $2, $3)", 
+                user_id, amount, source
+            )
+
     async def delete_expense(self, expense_id: int):
         pool = await self.get_pool()
         async with pool.acquire() as conn:
@@ -124,6 +139,57 @@ class DatabaseService:
             return row["count"] if row else 0
     
     async def get_statistics(self, user_id: int, period: str = "all") -> dict:
+        pool = await self.get_pool()
+        
+        # Отримуємо часовий пояс користувача (або дефолтний Київ)
+        tz_str = await self.get_user_timezone(user_id)
+        try:
+            user_tz = zoneinfo.ZoneInfo(tz_str)
+        except Exception:
+            user_tz = zoneinfo.ZoneInfo("Europe/Kyiv")
+            
+        # Поточний час у зоні користувача
+        now_local = datetime.now(user_tz)
+        start_utc_naive = None
+        
+        # Визначаємо початок періоду локально, потім переводимо в UTC для бази
+        if period == "day":
+            start_local = now_local.replace(hour=0, minute=0, second=0, microsecond=0)
+            start_utc_naive = start_local.astimezone(zoneinfo.ZoneInfo("UTC")).replace(tzinfo=None)
+        elif period == "week":
+            start_local = now_local - timedelta(days=7)
+            start_utc_naive = start_local.astimezone(zoneinfo.ZoneInfo("UTC")).replace(tzinfo=None)
+        elif period == "month":
+            start_local = now_local.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+            start_utc_naive = start_local.astimezone(zoneinfo.ZoneInfo("UTC")).replace(tzinfo=None)
+
+        # === ОСЬ ТОЙ ШМАТОК КОДУ, ПРО ЯКИЙ ТИ ПИТАВ ===
+        async with pool.acquire() as conn:
+            if start_utc_naive:
+                query_total = "SELECT SUM(amount) as total FROM expenses WHERE user_id = $1 AND timestamp >= $2"
+                query_cats = "SELECT category, SUM(amount) as cat_total FROM expenses WHERE user_id = $1 AND timestamp >= $2 GROUP BY category"
+                query_income = "SELECT SUM(amount) as total_inc FROM incomes WHERE user_id = $1 AND timestamp >= $2"
+                
+                total_row = await conn.fetchrow(query_total, user_id, start_utc_naive)
+                rows = await conn.fetch(query_cats, user_id, start_utc_naive)
+                inc_row = await conn.fetchrow(query_income, user_id, start_utc_naive)
+            else:
+                query_total = "SELECT SUM(amount) as total FROM expenses WHERE user_id = $1"
+                query_cats = "SELECT category, SUM(amount) as cat_total FROM expenses WHERE user_id = $1 GROUP BY category"
+                query_income = "SELECT SUM(amount) as total_inc FROM incomes WHERE user_id = $1"
+                
+                total_row = await conn.fetchrow(query_total, user_id)
+                rows = await conn.fetch(query_cats, user_id)
+                inc_row = await conn.fetchrow(query_income, user_id)
+                
+            total = total_row["total"] if total_row and total_row["total"] else 0.0
+            total_inc = inc_row["total_inc"] if inc_row and inc_row["total_inc"] else 0.0
+            
+            return {
+                "total": total, 
+                "total_income": total_inc,
+                "categories": {r["category"]: r["cat_total"] for r in rows}
+            }
         pool = await self.get_pool()
         
         # Отримуємо часовий пояс користувача (або дефолтний Київ)

@@ -3,6 +3,7 @@ import base64
 import json
 import math
 import os
+import re
 
 from aiogram import Bot, Dispatcher, F, types
 from aiogram.client.default import DefaultBotProperties
@@ -44,6 +45,7 @@ SYSTEM_PROMPT = """
 
 class UserSetupStates(StatesGroup):
     waiting_for_location = State()
+    waiting_for_income = State()
 
 async def process_and_save_expense(user_id: int, llm_answer: str) -> str:
     try:
@@ -66,9 +68,10 @@ async def process_and_save_expense(user_id: int, llm_answer: str) -> str:
 
 stats_keyboard = ReplyKeyboardMarkup(
     keyboard=[
-        [KeyboardButton(text="📊 Статистика (Графік)"), KeyboardButton(text="📊 Витрати за день")],
-        [KeyboardButton(text="📊 Витрати за тиждень"), KeyboardButton(text="📊 Витрати за місяць")],
-        [KeyboardButton(text="⚠️ Встановити ліміт"), KeyboardButton(text="🗑 Видалити останнє") ]
+        [KeyboardButton(text="📊 Статистика (Графік)"), KeyboardButton(text="⚠️ Встановити ліміт")],
+        [KeyboardButton(text="📊 Витрати за день"), KeyboardButton(text="📊 Витрати за тиждень")],
+        [KeyboardButton(text="📊 Витрати за місяць"), KeyboardButton(text="🗑 Видалити останнє")],
+        [KeyboardButton(text="💰 Додати дохід"), KeyboardButton(text="🌍 Змінити часовий пояс")]
     ],
     resize_keyboard=True
 )
@@ -78,14 +81,46 @@ async def command_start_handler(message: types.Message, state: FSMContext):
     if not message.from_user:
         return
         
+    user_id = message.from_user.id
+    
+    # 1. Заглядаємо в базу, чи є вже такий марнотратник
+    pool = await db_service.get_pool()
+    async with pool.acquire() as conn:
+        row = await conn.fetchrow("SELECT timezone FROM user_settings WHERE user_id = $1", user_id)
+        
+    # 2. Якщо пояс вже є, просто вітаємося і видаємо кнопки
+    if row and row["timezone"]:
+        await message.answer(
+            f"З поверненням, <b>{message.from_user.first_name}</b>! Я пам'ятаю, що твій час: <b>{row['timezone']}</b>.\n"
+            "Готовий фіксувати твої нові збитки 💸",
+            reply_markup=stats_keyboard
+        )
+        return
+
+    # 3. Якщо новий користувач — питаємо гео
     await message.answer(
         f"О, ще один живий... Привіт, <b>{message.from_user.first_name}</b>.\n\n"
         "Слухай, марнотратнику 💸. Щоб я міг точно зводити твої щоденні збитки опівночі, мені треба знати твій часовий пояс.\n"
         "Напиши своє місто ТА країну (наприклад: <i>Київ, Україна</i>). І пиши повністю, бо якщо напишеш просто 'Одеса', я не знатиму, чи ти в Україні, чи в Техасі ховаєшся від податківців! 🕵️‍♂️",
-        reply_markup=types.ReplyKeyboardRemove() # Ховаємо головне меню, щоб не клацали зайвого
+        reply_markup=types.ReplyKeyboardRemove()
     )
-    # Переводимо бота в режим очікування локації
     await state.set_state(UserSetupStates.waiting_for_location)
+
+
+# НОВА КОМАНДА для ручної зміни поясу
+@dp.message(Command("timezone"))
+async def cmd_timezone(message: types.Message, state: FSMContext):
+    await message.answer(
+        "Вирішив переїхати, щоб втекти від боргів? 🏃‍♂️\n"
+        "Напиши своє нове місто ТА країну (наприклад: <i>Львів, Україна</i>).",
+        reply_markup=types.ReplyKeyboardRemove()
+    )
+    await state.set_state(UserSetupStates.waiting_for_location)
+@dp.message(F.text == "🌍 Змінити часовий пояс")
+
+async def btn_change_timezone(message: types.Message, state: FSMContext):
+    # Просто викликаємо ту саму функцію, що і для команди /timezone
+    await cmd_timezone(message, state)
 
 @dp.message(UserSetupStates.waiting_for_location)
 async def process_location_step(message: types.Message, state: FSMContext):
@@ -131,9 +166,24 @@ async def send_chart_stats(message: types.Message):
     user_id = message.from_user.id
     stats = await db_service.get_statistics(user_id, "month")
     
-    if stats["total"] == 0:
-        await message.answer("Немає даних для графіка.")
+    period_name = "за цей місяць"
+    
+    if stats["total"] == 0 and stats.get("total_income", 0) == 0:
+        await message.answer(f"За період ({period_name}) фінансових рухів немає. Ти в комі?")
         return
+        
+    balance = stats.get('total_income', 0) - stats['total']
+    text = f"📊 <b>Твоя статистика {period_name}:</b>\n\n"
+    text += f"🟢 <b>Доходи:</b> {stats.get('total_income', 0)} UAH\n"
+    text += f"🔴 <b>Витрати:</b> {stats['total']} UAH\n"
+    text += f"💰 <b>Баланс:</b> {balance} UAH\n\n"
+    
+    if stats["categories"]:
+        text += "<b>Деталізація витрат:</b>\n"
+        for cat, amount in stats["categories"].items():
+            text += f"• <i>{cat}</i>: {amount} UAH\n"
+            
+    await message.answer(text)
 
     chart_buf = create_expenses_chart(stats["categories"])
     photo = types.BufferedInputFile(chart_buf.read(), filename="chart.png")
@@ -154,14 +204,53 @@ async def check_limit_warning(user_id: int) -> str:
             return f"\n\n🚨 УВАГА! Ти пробив ліміт на {stats['total'] - limit} UAH! Зупинись, тварино! 😡"
     return ""
 
+@dp.message(F.text == "💰 Додати дохід")
+async def btn_add_income(message: types.Message, state: FSMContext):
+    await message.answer(
+        "Ого, хтось розбагатів! 🤑\n"
+        "Напиши суму доходу (можеш додати джерело, наприклад: <i>15000 зарплата</i>).",
+        reply_markup=types.ReplyKeyboardRemove()
+    )
+    await state.set_state(UserSetupStates.waiting_for_income)
+
+@dp.message(UserSetupStates.waiting_for_income)
+async def process_income_step(message: types.Message, state: FSMContext):
+    if not message.from_user or not message.text:
+        return
+    
+    user_id = message.from_user.id
+    text = message.text.strip()
+    
+    # Шукаємо перше число в тексті
+    match = re.search(r'\d+(?:\.\d+)?', text)
+    
+    if not match:
+        await message.answer("Я не бачу тут цифр! Напиши суму нормально.", reply_markup=stats_keyboard)
+        await state.clear()
+        return
+        
+    amount = float(match.group())
+    # Забираємо число з тексту, щоб залишилося тільки джерело
+    source = text.replace(match.group(), "").strip()
+    if not source:
+        source = "Невідомо"
+        
+    await db_service.add_income(user_id, amount, source)
+    await state.clear()
+    
+    await message.answer(f"✅ Записав дохід: +{amount} UAH ({source}). Гуляємо!", reply_markup=stats_keyboard)
+    
 @dp.message(F.text.in_(["📊 Витрати за день", "📊 Витрати за тиждень", "📊 Витрати за місяць"]))
 async def button_stats_handler(message: types.Message):
     if not message.from_user or not message.text:
         return
     user_id = message.from_user.id
+    
+    # Створюємо базові змінні (саме їх Ruff і не міг знайти!)
     period = "all"
     period_name = "за весь час"
     
+    # Визначаємо період строгим порівнянням
     if message.text == "📊 Витрати за день":
         period = "day"
         period_name = "за сьогодні"
@@ -173,13 +262,26 @@ async def button_stats_handler(message: types.Message):
         period_name = "за цей місяць"
         
     stats = await db_service.get_statistics(user_id, period)
-    if stats["total"] == 0:
-        await message.answer(f"За період ({period_name}) витрат немає.")
+    
+    # Перевіряємо, чи є хоч якісь рухи по рахунках (і витрати, і доходи)
+    if stats.get("total", 0) == 0 and stats.get("total_income", 0) == 0:
+        await message.answer(f"За період ({period_name}) фінансових рухів немає. Ти в комі?")
         return
         
-    text = f"💸 <b>Твої фінансові втрати {period_name}:</b>\n\n<b>Всього:</b> {stats['total']} UAH\n"
-    for cat, amount in stats["categories"].items():
-        text += f"• <i>{cat}</i>: {amount} UAH\n"
+    # Рахуємо баланс
+    balance = stats.get('total_income', 0) - stats.get('total', 0)
+    
+    text = f"📊 <b>Твоя статистика {period_name}:</b>\n\n"
+    text += f"🟢 <b>Доходи:</b> {stats.get('total_income', 0)} UAH\n"
+    text += f"🔴 <b>Витрати:</b> {stats.get('total', 0)} UAH\n"
+    text += f"💰 <b>Баланс:</b> {balance} UAH\n\n"
+    
+    # Якщо є витрати по категоріях — виводимо їх
+    if stats.get("categories"):
+        text += "<b>Деталізація витрат:</b>\n"
+        for cat, amount in stats["categories"].items():
+            text += f"• <i>{cat}</i>: {amount} UAH\n"
+            
     await message.answer(text)
 
 @dp.message(F.text == "🗑 Видалити останнє")
