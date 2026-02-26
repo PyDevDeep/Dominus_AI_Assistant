@@ -1,4 +1,5 @@
-from datetime import datetime
+import zoneinfo
+from datetime import datetime, timedelta
 
 import asyncpg
 
@@ -36,7 +37,34 @@ class DatabaseService:
                     description TEXT,
                     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 );
-                CREATE TABLE IF NOT EXISTS user_limits (
+                -- Змінена таблиця на user_settings
+                CREATE TABLE IF NOT EXISTS user_settings (
+                    user_id BIGINT PRIMARY KEY,
+                    monthly_limit REAL, 
+                    timezone TEXT DEFAULT 'Europe/Kyiv'
+                );
+            """)
+            logger.info("PostgreSQL tables checked/created!")
+            
+        pool = await self.get_pool()
+        async with pool.acquire() as conn:
+            await conn.execute("""
+                CREATE TABLE IF NOT EXISTS messages (
+                    id SERIAL PRIMARY KEY,
+                    user_id BIGINT NOT NULL,
+                    role TEXT NOT NULL,
+                    content TEXT NOT NULL,
+                    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+                CREATE TABLE IF NOT EXISTS expenses (
+                    id SERIAL PRIMARY KEY,
+                    user_id BIGINT NOT NULL,
+                    amount REAL NOT NULL,
+                    category TEXT NOT NULL,
+                    description TEXT,
+                    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+                CREATE TABLE IF NOT EXISTS user_settings (
                     user_id BIGINT PRIMARY KEY,
                     monthly_limit REAL NOT NULL
                 );
@@ -81,15 +109,65 @@ class DatabaseService:
             await conn.execute("DELETE FROM expenses WHERE id = $1", expense_id)
             return True
 
-    async def get_last_expenses(self, user_id: int, limit: int = 5):
+    async def get_last_expenses(self, user_id: int, limit: int = 5, offset: int = 0):
         pool = await self.get_pool()
         async with pool.acquire() as conn:
             return await conn.fetch(
-                "SELECT id, amount, category, timestamp FROM expenses WHERE user_id = $1 ORDER BY timestamp DESC LIMIT $2", 
-                user_id, limit
+                "SELECT id, amount, category, timestamp FROM expenses WHERE user_id = $1 ORDER BY timestamp DESC LIMIT $2 OFFSET $3", 
+                user_id, limit, offset
             )
+
+    async def get_expenses_count(self, user_id: int) -> int:
+        pool = await self.get_pool()
+        async with pool.acquire() as conn:
+            row = await conn.fetchrow("SELECT COUNT(*) FROM expenses WHERE user_id = $1", user_id)
+            return row["count"] if row else 0
     
     async def get_statistics(self, user_id: int, period: str = "all") -> dict:
+        pool = await self.get_pool()
+        
+        # Отримуємо часовий пояс користувача (або дефолтний Київ)
+        tz_str = await self.get_user_timezone(user_id)
+        try:
+            user_tz = zoneinfo.ZoneInfo(tz_str)
+        except Exception:
+            user_tz = zoneinfo.ZoneInfo("Europe/Kyiv")
+            
+        # Поточний час у зоні користувача
+        now_local = datetime.now(user_tz)
+        start_utc_naive = None
+        
+        # Визначаємо початок періоду локально, потім переводимо в UTC для бази
+        if period == "day":
+            # Початок сьогоднішнього дня (00:00) за локальним часом
+            start_local = now_local.replace(hour=0, minute=0, second=0, microsecond=0)
+            start_utc_naive = start_local.astimezone(zoneinfo.ZoneInfo("UTC")).replace(tzinfo=None)
+        elif period == "week":
+            # Останні 7 днів за локальним часом
+            start_local = now_local - timedelta(days=7)
+            start_utc_naive = start_local.astimezone(zoneinfo.ZoneInfo("UTC")).replace(tzinfo=None)
+        elif period == "month":
+            # Початок поточного місяця (1-ше число, 00:00) за локальним часом
+            start_local = now_local.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+            start_utc_naive = start_local.astimezone(zoneinfo.ZoneInfo("UTC")).replace(tzinfo=None)
+
+        async with pool.acquire() as conn:
+            if start_utc_naive:
+                query_total = "SELECT SUM(amount) as total FROM expenses WHERE user_id = $1 AND timestamp >= $2"
+                query_cats = "SELECT category, SUM(amount) as cat_total FROM expenses WHERE user_id = $1 AND timestamp >= $2 GROUP BY category"
+                
+                total_row = await conn.fetchrow(query_total, user_id, start_utc_naive)
+                rows = await conn.fetch(query_cats, user_id, start_utc_naive)
+            else:
+                query_total = "SELECT SUM(amount) as total FROM expenses WHERE user_id = $1"
+                query_cats = "SELECT category, SUM(amount) as cat_total FROM expenses WHERE user_id = $1 GROUP BY category"
+                
+                total_row = await conn.fetchrow(query_total, user_id)
+                rows = await conn.fetch(query_cats, user_id)
+                
+            total = total_row["total"] if total_row and total_row["total"] else 0.0
+            return {"total": total, "categories": {r["category"]: r["cat_total"] for r in rows}}
+        
         pool = await self.get_pool()
         async with pool.acquire() as conn:
             time_filter = ""
@@ -116,7 +194,7 @@ class DatabaseService:
         pool = await self.get_pool()
         async with pool.acquire() as conn:
             await conn.execute("""
-                INSERT INTO user_limits (user_id, monthly_limit) 
+                INSERT INTO user_settings (user_id, monthly_limit) 
                 VALUES ($1, $2)
                 ON CONFLICT (user_id) DO UPDATE SET monthly_limit = $2
             """, user_id, limit)
@@ -124,7 +202,23 @@ class DatabaseService:
     async def get_user_limit(self, user_id: int):
         pool = await self.get_pool()
         async with pool.acquire() as conn:
-            row = await conn.fetchrow("SELECT monthly_limit FROM user_limits WHERE user_id = $1", user_id)
+            row = await conn.fetchrow("SELECT monthly_limit FROM user_settings WHERE user_id = $1", user_id)
             return row["monthly_limit"] if row else None
+
+    async def set_user_timezone(self, user_id: int, timezone: str):
+        pool = await self.get_pool()
+        async with pool.acquire() as conn:
+            await conn.execute("""
+                INSERT INTO user_settings (user_id, timezone) 
+                VALUES ($1, $2)
+                ON CONFLICT (user_id) DO UPDATE SET timezone = $2
+            """, user_id, timezone)
+
+    async def get_user_timezone(self, user_id: int) -> str:
+        pool = await self.get_pool()
+        async with pool.acquire() as conn:
+            row = await conn.fetchrow("SELECT timezone FROM user_settings WHERE user_id = $1", user_id)
+            # Повертаємо Київ за замовчуванням, якщо налаштувань ще немає
+            return row["timezone"] if row and row["timezone"] else "Europe/Kyiv"    
 
 db_service = DatabaseService()

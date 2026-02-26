@@ -1,13 +1,16 @@
 import asyncio
 import base64
 import json
+import math
 import os
 
 from aiogram import Bot, Dispatcher, F, types
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 from aiogram.filters import Command, CommandStart
-from aiogram.types import KeyboardButton, ReplyKeyboardMarkup
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.types import InlineKeyboardButton, KeyboardButton, ReplyKeyboardMarkup
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 from aiohttp import web
 
@@ -39,6 +42,9 @@ SYSTEM_PROMPT = """
 }
 """
 
+class UserSetupStates(StatesGroup):
+    waiting_for_location = State()
+
 async def process_and_save_expense(user_id: int, llm_answer: str) -> str:
     try:
         clean_json = llm_answer.replace("```json", "").replace("```", "").strip()
@@ -60,19 +66,50 @@ async def process_and_save_expense(user_id: int, llm_answer: str) -> str:
 
 stats_keyboard = ReplyKeyboardMarkup(
     keyboard=[
-        [KeyboardButton(text="📊 Статистика (Графік)"), KeyboardButton(text="⚠️ Встановити ліміт")],
-        [KeyboardButton(text="📊 Витрати за місяць"), KeyboardButton(text="🗑 Видалити останнє")]
+        [KeyboardButton(text="📊 Статистика (Графік)"), KeyboardButton(text="📊 Витрати за день")],
+        [KeyboardButton(text="📊 Витрати за тиждень"), KeyboardButton(text="📊 Витрати за місяць")],
+        [KeyboardButton(text="⚠️ Встановити ліміт"), KeyboardButton(text="🗑 Видалити останнє") ]
     ],
     resize_keyboard=True
 )
 
 @dp.message(CommandStart())
-async def command_start_handler(message: types.Message):
+async def command_start_handler(message: types.Message, state: FSMContext):
     if not message.from_user:
         return
+        
     await message.answer(
-        f"О, ще один живий... Привіт, <b>{message.from_user.first_name}</b>.",
-        reply_markup=stats_keyboard
+        f"О, ще один живий... Привіт, <b>{message.from_user.first_name}</b>.\n\n"
+        "Слухай, марнотратнику 💸. Щоб я міг точно зводити твої щоденні збитки опівночі, мені треба знати твій часовий пояс.\n"
+        "Напиши своє місто ТА країну (наприклад: <i>Київ, Україна</i>). І пиши повністю, бо якщо напишеш просто 'Одеса', я не знатиму, чи ти в Україні, чи в Техасі ховаєшся від податківців! 🕵️‍♂️",
+        reply_markup=types.ReplyKeyboardRemove() # Ховаємо головне меню, щоб не клацали зайвого
+    )
+    # Переводимо бота в режим очікування локації
+    await state.set_state(UserSetupStates.waiting_for_location)
+
+@dp.message(UserSetupStates.waiting_for_location)
+async def process_location_step(message: types.Message, state: FSMContext):
+    if not message.from_user or not message.text:
+        return
+    
+    user_id = message.from_user.id
+    location_text = message.text
+    
+    await message.answer("🔄 Пішов шукати твої координати, чекай...")
+    
+    # Звертаємось до нашого LLM для отримання поясу (заміни llm_service на свій виклик, якщо він відрізняється)
+    timezone = await llm_service.get_timezone_from_location(location_text)
+    
+    # Зберігаємо часовий пояс у нашу нову таблицю user_settings
+    await db_service.set_user_timezone(user_id, timezone)
+    
+    # Обов'язково вимикаємо стан очікування, щоб бот знову міг приймати витрати
+    await state.clear()
+    
+    await message.answer(
+        f"✅ Готово! Твій часовий пояс встановлено як: <b>{timezone}</b>.\n"
+        "Тепер можеш скаржитися на свої фінанси далі.",
+        reply_markup=stats_keyboard # Повертаємо клавіатуру статистики
     )
 
 @dp.message(F.text == "⚠️ Встановити ліміт")
@@ -149,34 +186,88 @@ async def button_stats_handler(message: types.Message):
 async def btn_delete_proxy(message: types.Message):
     await cmd_delete(message)
     
+ITEMS_PER_PAGE = 5
+
+async def get_delete_keyboard(user_id: int, page: int = 0):
+    expenses = await db_service.get_last_expenses(user_id, limit=ITEMS_PER_PAGE, offset=page * ITEMS_PER_PAGE)
+    total_count = await db_service.get_expenses_count(user_id)
+    total_pages = math.ceil(total_count / ITEMS_PER_PAGE)
+
+    builder = InlineKeyboardBuilder()
+    for exp in expenses:
+        # Додаємо сторінку в callback_data (del_ID_PAGE), щоб повернутися на неї після видалення
+        builder.button(text=f"❌ {exp['amount']} - {exp['category']}", callback_data=f"del_{exp['id']}_{page}")
+    
+    # Кнопки пагінації (стрілочки)
+    nav_buttons = []
+    if page > 0:
+        nav_buttons.append(InlineKeyboardButton(text="⬅️ Назад", callback_data=f"delpage_{page - 1}"))
+    if page < total_pages - 1:
+        nav_buttons.append(InlineKeyboardButton(text="Вперед ➡️", callback_data=f"delpage_{page + 1}"))
+    
+    if nav_buttons:
+        builder.row(*nav_buttons)
+        
+    # Форматуємо: 1 стовпець для витрат, 2 стовпці для стрілочок
+    sizes = [1] * len(expenses)
+    if nav_buttons:
+        sizes.append(len(nav_buttons))
+    builder.adjust(*sizes)
+    
+    return builder.as_markup(), total_pages
+
 @dp.message(Command("delete"))
 async def cmd_delete(message: types.Message):
     if not message.from_user:
         return
-    expenses = await db_service.get_last_expenses(message.from_user.id)
-    if not expenses:
-        await message.answer("Витрат не знайдено.")
+    
+    markup, total_pages = await get_delete_keyboard(message.from_user.id, page=0)
+    
+    if total_pages == 0:
+        await message.answer("Витрат не знайдено. Ти чистий... поки що.")
         return
 
-    builder = InlineKeyboardBuilder()
-    for exp in expenses:
-        builder.button(text=f"❌ {exp['amount']} - {exp['category']}", callback_data=f"del_{exp['id']}")
-    builder.adjust(1)
-    await message.answer("🗑 <b>Вибери запис для видалення:</b>", reply_markup=builder.as_markup())
+    await message.answer("🗑 <b>Вибери запис для видалення:</b>\n<i>Сторінка 1</i>", reply_markup=markup)
+
+@dp.callback_query(F.data.startswith("delpage_"))
+async def process_delpage_callback(callback: types.CallbackQuery):
+    # Додали перевірку isinstance, щоб Pylance знав, що це точно types.Message
+    if not callback.data or not isinstance(callback.message, types.Message):
+        return
+    
+    page = int(callback.data.split("_")[1])
+    user_id = callback.from_user.id
+    
+    markup, total_pages = await get_delete_keyboard(user_id, page)
+    # Тепер edit_text не буде підкреслюватись червоним
+    await callback.message.edit_text(f"🗑 <b>Вибери запис для видалення:</b>\n<i>Сторінка {page + 1} з {total_pages}</i>", reply_markup=markup)
+    await callback.answer()
 
 @dp.callback_query(F.data.startswith("del_"))
 async def process_delete_callback(callback: types.CallbackQuery):
-    if not callback.data:
+    # Додали перевірку isinstance тут також
+    if not callback.data or not isinstance(callback.message, types.Message):
         return
         
-    # Захист Pylance: явно вказуємо, що це рядок
-    cb_data_str = str(callback.data)
-    expense_id = int(cb_data_str.split("_")[1])
-    await db_service.delete_expense(expense_id)
+    parts = callback.data.split("_")
+    expense_id = int(parts[1])
+    page = int(parts[2]) if len(parts) > 2 else 0
+    user_id = callback.from_user.id
     
-    await callback.answer("Видалено!")
-    if isinstance(callback.message, types.Message):
-        await callback.message.edit_text("✅ Запис видалено з бази!")
+    # Видаляємо з бази
+    await db_service.delete_expense(expense_id)
+    await callback.answer("Видалено! 💥")
+    
+    # Перемальовуємо клавіатуру
+    markup, total_pages = await get_delete_keyboard(user_id, page)
+    
+    if total_pages == 0:
+        await callback.message.edit_text("✅ Всі витрати видалено! Ти знову банкрут... жартую.")
+    elif page >= total_pages: 
+        markup, total_pages = await get_delete_keyboard(user_id, total_pages - 1)
+        await callback.message.edit_text(f"🗑 <b>Вибери запис для видалення:</b>\n<i>Сторінка {total_pages} з {total_pages}</i>", reply_markup=markup)
+    else:
+        await callback.message.edit_text(f"🗑 <b>Вибери запис для видалення:</b>\n<i>Сторінка {page + 1} з {total_pages}</i>", reply_markup=markup)
 
 @dp.message(F.photo)
 async def handle_photo(message: types.Message):

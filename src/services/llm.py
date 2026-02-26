@@ -92,4 +92,31 @@ class LLMService:
             logger.error(f"OpenAI Audio Error: {e}")
             return "Вибачте, я не зміг розібрати це голосове повідомлення."
 
+    async def get_timezone_from_location(self, location: str) -> str:
+        # Унікальна назва змінної, щоб не плутати з головним промптом бота
+        geo_system_prompt = (
+            "Ти точний географічний API. Твоя єдина задача — перетворити "
+            "назву міста та країни на стандартний формат часового поясу IANA (наприклад, Europe/Kyiv). "
+            "Відповідай ТІЛЬКИ назвою часового поясу. Жодних крапок, пояснень чи інших слів."
+        )
+        
+        try:
+            logger.debug(f"Requesting timezone for location: {location}")
+            response = await self.client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "system", "content": geo_system_prompt},
+                    {"role": "user", "content": location}
+                ],
+                temperature=0.0,
+                max_tokens=20
+            )
+            
+            result = response.choices[0].message.content
+            return result.strip() if result else "Europe/Kyiv" 
+            
+        except Exception as e:
+            logger.error(f"Timezone API Error: {e}")
+            return "Europe/Kyiv"
+        
 llm_service = LLMService()
