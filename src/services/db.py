@@ -37,10 +37,9 @@ class DatabaseService:
                     description TEXT,
                     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 );
-                -- Змінена таблиця на user_settings
                 CREATE TABLE IF NOT EXISTS user_settings (
                     user_id BIGINT PRIMARY KEY,
-                    monthly_limit REAL, 
+                    monthly_limit REAL DEFAULT 0, 
                     timezone TEXT DEFAULT 'Europe/Kyiv'
                 );
                 CREATE TABLE IF NOT EXISTS incomes (
@@ -51,6 +50,10 @@ class DatabaseService:
                     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 );               
             """)
+            
+            # Конвертуємо старі NULL у 0 для існуючих марнотратників
+            await conn.execute("UPDATE user_settings SET monthly_limit = 0 WHERE monthly_limit IS NULL;")
+            
             logger.info("PostgreSQL tables checked/created!")
             
         pool = await self.get_pool()
@@ -124,19 +127,38 @@ class DatabaseService:
             await conn.execute("DELETE FROM expenses WHERE id = $1", expense_id)
             return True
 
-    async def get_last_expenses(self, user_id: int, limit: int = 5, offset: int = 0):
+    async def delete_income(self, income_id: int):
         pool = await self.get_pool()
         async with pool.acquire() as conn:
-            return await conn.fetch(
-                "SELECT id, amount, category, timestamp FROM expenses WHERE user_id = $1 ORDER BY timestamp DESC LIMIT $2 OFFSET $3", 
-                user_id, limit, offset
-            )
+            await conn.execute("DELETE FROM incomes WHERE id = $1", income_id)
+            return True
 
-    async def get_expenses_count(self, user_id: int) -> int:
+    async def get_last_transactions(self, user_id: int, limit: int = 5, offset: int = 0):
         pool = await self.get_pool()
         async with pool.acquire() as conn:
-            row = await conn.fetchrow("SELECT COUNT(*) FROM expenses WHERE user_id = $1", user_id)
-            return row["count"] if row else 0
+            # Об'єднуємо витрати та доходи в одну таблицю на льоту
+            query = """
+                SELECT id, amount, category as title, timestamp, 'exp' as type 
+                FROM expenses WHERE user_id = $1
+                UNION ALL
+                SELECT id, amount, source as title, timestamp, 'inc' as type 
+                FROM incomes WHERE user_id = $1
+                ORDER BY timestamp DESC
+                LIMIT $2 OFFSET $3
+            """
+            return await conn.fetch(query, user_id, limit, offset)
+
+    async def get_transactions_count(self, user_id: int) -> int:
+        pool = await self.get_pool()
+        async with pool.acquire() as conn:
+            row = await conn.fetchrow("""
+                SELECT SUM(c) as count FROM (
+                    SELECT COUNT(*) as c FROM expenses WHERE user_id = $1
+                    UNION ALL
+                    SELECT COUNT(*) as c FROM incomes WHERE user_id = $1
+                ) as t
+            """, user_id)
+            return row["count"] if row and row["count"] else 0
     
     async def get_statistics(self, user_id: int, period: str = "all") -> dict:
         pool = await self.get_pool()
@@ -265,18 +287,20 @@ class DatabaseService:
                 ON CONFLICT (user_id) DO UPDATE SET monthly_limit = $2
             """, user_id, limit)
 
-    async def get_user_limit(self, user_id: int):
+    async def get_user_limit(self, user_id: int) -> float:
         pool = await self.get_pool()
         async with pool.acquire() as conn:
             row = await conn.fetchrow("SELECT monthly_limit FROM user_settings WHERE user_id = $1", user_id)
-            return row["monthly_limit"] if row else None
+            # Повертаємо гарантований float (0.0), щоб уникнути помилок Pylance
+            return row["monthly_limit"] if row and row["monthly_limit"] is not None else 0.0
 
     async def set_user_timezone(self, user_id: int, timezone: str):
         pool = await self.get_pool()
         async with pool.acquire() as conn:
+            # Тепер ми завжди вставляємо 0 як базовий ліміт для нових користувачів
             await conn.execute("""
-                INSERT INTO user_settings (user_id, timezone) 
-                VALUES ($1, $2)
+                INSERT INTO user_settings (user_id, timezone, monthly_limit) 
+                VALUES ($1, $2, 0)
                 ON CONFLICT (user_id) DO UPDATE SET timezone = $2
             """, user_id, timezone)
 

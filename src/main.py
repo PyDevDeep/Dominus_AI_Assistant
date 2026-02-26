@@ -312,16 +312,21 @@ async def btn_delete_proxy(message: types.Message):
 ITEMS_PER_PAGE = 5
 
 async def get_delete_keyboard(user_id: int, page: int = 0):
-    expenses = await db_service.get_last_expenses(user_id, limit=ITEMS_PER_PAGE, offset=page * ITEMS_PER_PAGE)
-    total_count = await db_service.get_expenses_count(user_id)
+    # Тепер отримуємо всі транзакції
+    transactions = await db_service.get_last_transactions(user_id, limit=ITEMS_PER_PAGE, offset=page * ITEMS_PER_PAGE)
+    total_count = await db_service.get_transactions_count(user_id)
     total_pages = math.ceil(total_count / ITEMS_PER_PAGE)
 
     builder = InlineKeyboardBuilder()
-    for exp in expenses:
-        # Додаємо сторінку в callback_data (del_ID_PAGE), щоб повернутися на неї після видалення
-        builder.button(text=f"❌ {exp['amount']} - {exp['category']}", callback_data=f"del_{exp['id']}_{page}")
+    for tx in transactions:
+        # Візуально розділяємо доходи та витрати
+        icon = "🔴" if tx['type'] == 'exp' else "🟢"
+        sign = "-" if tx['type'] == 'exp' else "+"
+        text = f"❌ {icon} {sign}{tx['amount']} - {tx['title']}"
+        
+        # Додаємо тип транзакції у callback (del_exp_ID_PAGE або del_inc_ID_PAGE)
+        builder.button(text=text, callback_data=f"del_{tx['type']}_{tx['id']}_{page}")
     
-    # Кнопки пагінації (стрілочки)
     nav_buttons = []
     if page > 0:
         nav_buttons.append(InlineKeyboardButton(text="⬅️ Назад", callback_data=f"delpage_{page - 1}"))
@@ -331,8 +336,7 @@ async def get_delete_keyboard(user_id: int, page: int = 0):
     if nav_buttons:
         builder.row(*nav_buttons)
         
-    # Форматуємо: 1 стовпець для витрат, 2 стовпці для стрілочок
-    sizes = [1] * len(expenses)
+    sizes = [1] * len(transactions)
     if nav_buttons:
         sizes.append(len(nav_buttons))
     builder.adjust(*sizes)
@@ -368,29 +372,35 @@ async def process_delpage_callback(callback: types.CallbackQuery):
 
 @dp.callback_query(F.data.startswith("del_"))
 async def process_delete_callback(callback: types.CallbackQuery):
-    # Додали перевірку isinstance тут також
-    if not callback.data or not isinstance(callback.message, types.Message):
+    msg = callback.message
+    if not callback.data or not isinstance(msg, types.Message):
         return
         
+    # Тепер callback data має формат: del_TYPE_ID_PAGE (наприклад, del_exp_25_0)
     parts = callback.data.split("_")
-    expense_id = int(parts[1])
-    page = int(parts[2]) if len(parts) > 2 else 0
+    tx_type = parts[1]
+    tx_id = int(parts[2])
+    page = int(parts[3]) if len(parts) > 3 else 0
     user_id = callback.from_user.id
     
-    # Видаляємо з бази
-    await db_service.delete_expense(expense_id)
+    # Видаляємо відповідний тип запису
+    if tx_type == 'exp':
+        await db_service.delete_expense(tx_id)
+    elif tx_type == 'inc':
+        await db_service.delete_income(tx_id)
+        
     await callback.answer("Видалено! 💥")
     
     # Перемальовуємо клавіатуру
     markup, total_pages = await get_delete_keyboard(user_id, page)
     
     if total_pages == 0:
-        await callback.message.edit_text("✅ Всі витрати видалено! Ти знову банкрут... жартую.")
+        await msg.edit_text("✅ Всі записи видалено! Історія чиста, як сльоза.")
     elif page >= total_pages: 
         markup, total_pages = await get_delete_keyboard(user_id, total_pages - 1)
-        await callback.message.edit_text(f"🗑 <b>Вибери запис для видалення:</b>\n<i>Сторінка {total_pages} з {total_pages}</i>", reply_markup=markup)
+        await msg.edit_text(f"🗑 <b>Вибери запис для видалення:</b>\n<i>Сторінка {total_pages} з {total_pages}</i>", reply_markup=markup)
     else:
-        await callback.message.edit_text(f"🗑 <b>Вибери запис для видалення:</b>\n<i>Сторінка {page + 1} з {total_pages}</i>", reply_markup=markup)
+        await msg.edit_text(f"🗑 <b>Вибери запис для видалення:</b>\n<i>Сторінка {page + 1} з {total_pages}</i>", reply_markup=markup)
 
 @dp.message(F.photo)
 async def handle_photo(message: types.Message):
