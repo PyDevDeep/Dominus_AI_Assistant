@@ -54,8 +54,9 @@ class LLMService:
             response = await self.client.chat.completions.create(
                 model=self.model,
                 messages=messages,
-                temperature=0.9,
-                max_tokens=200
+                temperature=0.5, # Зменшуємо креативність
+                max_tokens=200,
+                response_format={"type": "json_object"} # Додали жорсткий JSON
             )
             
             result = response.choices[0].message.content

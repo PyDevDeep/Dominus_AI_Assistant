@@ -38,7 +38,6 @@ SYSTEM_PROMPT = """
   "amount": 0.0, 
   "category": "Категорія", 
   "description": "Короткий опис", 
-  "date": "YYYY-MM-DD",
   "reply": "Твоя токсична відповідь" 
 }
 """
@@ -55,12 +54,12 @@ async def process_and_save_expense(user_id: int, llm_answer: str) -> str:
         bot_reply = data.get("reply", "Не зрозумів.")
         
         if data.get("is_expense") and data.get("amount"):
+            # ПРИБРАЛИ date, тепер БД сама поставить правильний час
             await db_service.add_expense(
                 user_id=user_id,
                 amount=float(data["amount"]),
                 category=data.get("category", "Інше"),
-                description=data.get("description", ""),
-                date=data.get("date")
+                description=data.get("description", "")
             )
         return bot_reply
     except Exception as e:
